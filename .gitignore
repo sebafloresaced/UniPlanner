@@ -1,4 +1,12 @@
-# Compiled class file
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Maven
+target/
+
+# Java
 *.class
 
 # Log file
