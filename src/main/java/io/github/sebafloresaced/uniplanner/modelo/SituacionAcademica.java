@@ -1,4 +1,102 @@
 package io.github.sebafloresaced.uniplanner.modelo;
 
+import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+import io.github.sebafloresaced.uniplanner.modelo.estados.EstadoMateria;
+import io.github.sebafloresaced.uniplanner.modelo.estados.SinIniciar;
+import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroEvaluacion;
+import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroFinal;
+import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroPromocion;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 public class SituacionAcademica {
+    private EstadoMateria estado = new SinIniciar();
+    private final List<RegistroFinal> finales = new ArrayList<>();
+    private RegistroPromocion promocion;
+
+    // Transiciones
+    public void iniciarCursada() throws TransicionInvalidaException {
+        estado = estado.iniciarCursada();
+    }
+
+    public void desaprobarCursada() throws TransicionInvalidaException {
+        estado = estado.desaprobarCursada();
+    }
+
+    public void regularizar() throws TransicionInvalidaException {
+        estado = estado.regularizar();
+    }
+
+    public void promocionar(double nota, LocalDate fecha, boolean correlativasAprobadas) throws TransicionInvalidaException  {
+        RegistroPromocion registro = new RegistroPromocion(nota, fecha);
+        EstadoMateria nuevoEstado = estado.promocionar(correlativasAprobadas);
+
+        if (correlativasAprobadas)
+            registro.confirmar(fecha);
+
+        promocion = registro;
+        estado = nuevoEstado;
+    }
+
+    public void registrarFinal(double nota, LocalDate fecha) throws TransicionInvalidaException {
+        RegistroFinal registro = new RegistroFinal(nota, fecha);
+        if (registro.estaAprobada()) {
+            this.estado = estado.aprobarFinal();
+        } else {
+            this.estado = estado.desaprobarFinal();
+        }
+        finales.add(registro);
+    }
+
+    public void confirmarPromocion(LocalDate fecha) throws TransicionInvalidaException {
+        EstadoMateria nuevoEstado = estado.confirmarPromocion();
+        promocion.confirmar(fecha);
+        this.estado = nuevoEstado;
+    }
+
+    // Consultas académicas
+    public boolean tieneCursadaAprobada() {
+        return estado.tieneCursadaAprobada();
+    }
+
+    public boolean tieneMateriaAprobada() {
+        return estado.tieneMateriaAprobada();
+    }
+
+    public boolean tienePromocionPendiente() {
+        return promocion != null && !promocion.estaAprobada();
+    }
+
+    public boolean estaPromocionada() {
+        return promocion != null && promocion.estaAprobada();
+    }
+
+    // Consultas Estadísticas
+    public int getCantidadFinalesRendidos() {
+        return finales.size();
+    }
+
+    public int getCantidadAplazos() {
+        int cantidad = 0;
+        for (RegistroFinal registro : finales) {
+            if (!registro.estaAprobada())
+                cantidad++;
+        }
+        return cantidad;
+    }
+
+    public List<RegistroFinal> getFinales() {
+        return List.copyOf(finales);
+    }
+
+    public Optional<RegistroEvaluacion> getEvaluacionAprobada() {
+        if (estaPromocionada())
+            return Optional.of(promocion);
+        if (!finales.isEmpty() && finales.getLast().estaAprobada())
+            return Optional.of(finales.getLast());
+        return Optional.empty();
+    }
 }

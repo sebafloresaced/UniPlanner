@@ -1,7 +1,6 @@
 package io.github.sebafloresaced.uniplanner.modelo.estados;
 
 import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
-import io.github.sebafloresaced.uniplanner.modelo.FormaAprobacion;
 
 public class Aprobada implements EstadoMateria {
 
