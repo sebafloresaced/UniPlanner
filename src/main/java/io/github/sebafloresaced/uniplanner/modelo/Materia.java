@@ -1,4 +1,61 @@
 package io.github.sebafloresaced.uniplanner.modelo;
 
+import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularException;
+import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
+
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
 public class Materia {
+    private final String codigo;
+    private final String nombre;
+    private final int anio;
+    private final int cuatrimestre;
+    private final int horasSemanales;
+    private final HashSet<Materia> correlativas = new HashSet<>();
+
+    public Materia(String codigo, String nombre, int anio, int cuatrimentre, int horasSemanales) {
+        this.codigo = codigo;
+        this.nombre = nombre;
+        this.anio = anio;
+        this.cuatrimestre = cuatrimentre;
+        this.horasSemanales = horasSemanales;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Materia)) return false;
+        Materia m = (Materia) o;
+        return codigo == m.getCodigo();
+    }
+
+    @Override
+    public int hashCode() {
+        return codigo.hashCode();
+    }
+
+    public void agregarCorrelativa(Materia materia) throws CorrelativaDuplicadaException, CorrelativaCircularException {
+        if (correlativas.contains(materia)) {
+            throw new CorrelativaDuplicadaException("La materia ya contiene esta correlativa");
+        }
+        if (dependeDe(materia)) {
+            throw new CorrelativaCircularException("La materia no puede tener esta correlativa");
+        }
+        correlativas.add(materia);
+    }
+
+    private boolean dependeDe(Materia materia) {
+        if (this.equals(materia)) return true;
+        for (Materia correlativa : correlativas) {
+            if (correlativa.dependeDe(materia)) return true;
+        }
+        return false;
+    }
+
+    // Getters
+    public String getCodigo() {
+        return codigo;
+    }
 }
