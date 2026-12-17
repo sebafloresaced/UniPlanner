@@ -7,13 +7,13 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-public class Materia {
+public class Materia implements Cloneable {
     private final String codigo;
     private final String nombre;
     private final int anio;
     private final int cuatrimestre;
     private final int horasSemanales;
-    private final HashSet<Materia> correlativas = new HashSet<>();
+    private HashSet<Materia> correlativas = new HashSet<>();
 
     public Materia(String codigo, String nombre, int anio, int cuatrimentre, int horasSemanales) {
         this.codigo = codigo;
@@ -54,8 +54,23 @@ public class Materia {
         return false;
     }
 
+    @Override
+    public Materia clone() {
+        try {
+            Materia clon = (Materia) super.clone();
+            clon.correlativas = new HashSet<>();
+            return clon;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
+    }
+
     // Getters
     public String getCodigo() {
         return codigo;
+    }
+
+    public HashSet<Materia> getCorrelativas() {
+        return new HashSet<>(correlativas);
     }
 }
