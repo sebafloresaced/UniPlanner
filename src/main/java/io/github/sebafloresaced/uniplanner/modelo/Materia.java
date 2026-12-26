@@ -73,7 +73,7 @@ public class Materia implements Cloneable {
         return codigo;
     }
 
-    public HashSet<Materia> getCorrelativas() {
-        return new HashSet<>(correlativas);
+    public Set<Materia> getCorrelativas() {
+        return Set.copyOf(correlativas);
     }
 }
