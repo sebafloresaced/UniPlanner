@@ -3,8 +3,8 @@ package io.github.sebafloresaced.uniplanner.modelo.registros;
 import java.time.LocalDate;
 
 public abstract class RegistroEvaluacion {
-    private double nota;
-    private LocalDate fecha;
+    private final double nota;
+    private final LocalDate fecha;
 
     public RegistroEvaluacion(double nota, LocalDate fecha) {
         this.nota = nota;

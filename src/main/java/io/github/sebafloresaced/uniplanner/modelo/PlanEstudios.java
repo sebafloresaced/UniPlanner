@@ -1,9 +1,6 @@
 package io.github.sebafloresaced.uniplanner.modelo;
 
-import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularException;
-import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
-import io.github.sebafloresaced.uniplanner.excepciones.MateriaDuplicadaException;
-import io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException;
+import io.github.sebafloresaced.uniplanner.excepciones.*;
 
 import java.util.HashMap;
 import java.util.List;
@@ -12,6 +9,7 @@ import java.util.Map;
 public class PlanEstudios {
     private final String nombre;
     private final Map<String, Materia> materias = new HashMap<>(); // Código - Materia
+    private boolean cerrado = false;
 
     public PlanEstudios(String nombre) {
         if (nombre == null || nombre.isBlank())
@@ -41,6 +39,24 @@ public class PlanEstudios {
         materia.agregarCorrelativa(correlativa);
     }
 
+    public void cerrarPlan() {
+        if (materias.isEmpty())
+            throw new IllegalStateException("No se puede cerrar un plan sin materias");
+        for (Materia materia : materias.values())
+            materia.bloquearCorrelativas();
+        cerrado = true;
+    }
+
+    public boolean estaCerrado() {
+        return cerrado;
+    }
+
+    private void verificarModificable() {
+        if (cerrado)
+            throw new PlanCerradoException("El plan de estudios está cerrado");
+    }
+
+    // Getters
     public List<Materia> getMaterias() {
         return List.copyOf(materias.values());
     }

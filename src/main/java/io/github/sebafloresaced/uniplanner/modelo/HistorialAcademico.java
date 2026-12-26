@@ -15,6 +15,9 @@ public class HistorialAcademico {
     public HistorialAcademico(PlanEstudios planEstudios) {
         this.planEstudios = Objects.requireNonNull(planEstudios);
 
+        if (!planEstudios.estaCerrado())
+            throw new IllegalStateException("El plan de estudios debe estar cerrado");
+
         for (Materia materia : planEstudios.getMaterias()) {
             situaciones.put(materia, new SituacionAcademica());
         }

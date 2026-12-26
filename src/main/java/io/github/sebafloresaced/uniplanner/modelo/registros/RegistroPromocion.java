@@ -1,6 +1,7 @@
 package io.github.sebafloresaced.uniplanner.modelo.registros;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 public class RegistroPromocion extends RegistroEvaluacion {
     private LocalDate fechaConfirmacion;
@@ -16,6 +17,13 @@ public class RegistroPromocion extends RegistroEvaluacion {
     }
 
     public void confirmar(LocalDate fecha) {
+        Objects.requireNonNull(fecha, "La fecha no puede ser nula");
+
+        if (fechaConfirmacion != null)
+            throw new IllegalStateException("La promoción ya fue confirmada");
+        if (fecha.isBefore(getFecha()))
+            throw new IllegalArgumentException("La confirmación no puede ser anterior a la promoción");
+
         fechaConfirmacion = fecha;
     }
 

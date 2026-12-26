@@ -4,6 +4,7 @@ import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularExcept
 import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
 
 import java.util.HashSet;
+import java.util.Set;
 
 public class Materia implements Cloneable {
     private final String codigo;
@@ -11,7 +12,7 @@ public class Materia implements Cloneable {
     private final int anio;
     private final int cuatrimestre;
     private final int horasSemanales;
-    private HashSet<Materia> correlativas = new HashSet<>();
+    private Set<Materia> correlativas = new HashSet<>();
 
     public Materia(String codigo, String nombre, int anio, int cuatrimentre, int horasSemanales) {
         this.codigo = codigo;
@@ -26,7 +27,7 @@ public class Materia implements Cloneable {
         if (this == o) return true;
         if (!(o instanceof Materia)) return false;
         Materia m = (Materia) o;
-        return codigo == m.getCodigo();
+        return codigo.equals(m.getCodigo());
     }
 
     @Override
@@ -38,7 +39,7 @@ public class Materia implements Cloneable {
         if (correlativas.contains(materia)) {
             throw new CorrelativaDuplicadaException("La materia ya contiene esta correlativa");
         }
-        if (dependeDe(materia)) {
+        if (materia.dependeDe(this)) {
             throw new CorrelativaCircularException("La materia no puede tener esta correlativa");
         }
         correlativas.add(materia);
@@ -61,6 +62,10 @@ public class Materia implements Cloneable {
         } catch (CloneNotSupportedException e) {
             throw new AssertionError(e);
         }
+    }
+
+    void bloquearCorrelativas() {
+        correlativas = Set.copyOf(correlativas);
     }
 
     // Getters
