@@ -44,4 +44,9 @@ public class SinIniciar implements EstadoMateria {
         throw new TransicionInvalidaException("La materia no se cursó");
     }
 
+    @Override
+    public boolean permiteIniciarCursada() {
+        return true;
+    }
+
 }

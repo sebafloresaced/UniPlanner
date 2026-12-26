@@ -8,6 +8,14 @@ public interface EstadoMateria {
     public boolean tieneCursadaAprobada();
     public boolean tieneMateriaAprobada();
 
+    default boolean permiteIniciarCursada() {
+        return false;
+    }
+
+    default boolean permiteRendirFinal() {
+        return false;
+    }
+
     // Transiciones
     public EstadoMateria iniciarCursada() throws TransicionInvalidaException;
     public EstadoMateria desaprobarCursada() throws TransicionInvalidaException;

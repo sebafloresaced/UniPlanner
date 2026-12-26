@@ -44,4 +44,9 @@ public class Regularizada implements  EstadoMateria {
         throw new TransicionInvalidaException("La materia tiene el final pendiente");
     }
 
+    @Override
+    public boolean permiteRendirFinal() {
+        return true;
+    }
+
 }

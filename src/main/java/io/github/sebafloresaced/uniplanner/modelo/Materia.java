@@ -4,8 +4,6 @@ import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularExcept
 import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
 
 import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
 
 public class Materia implements Cloneable {
     private final String codigo;

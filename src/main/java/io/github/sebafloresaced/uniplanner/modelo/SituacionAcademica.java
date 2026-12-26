@@ -74,6 +74,14 @@ public class SituacionAcademica {
         return promocion != null && promocion.estaAprobada();
     }
 
+    public boolean permiteIniciarCursada() {
+        return estado.permiteIniciarCursada();
+    }
+
+    public boolean permiteRendirFinal() {
+        return estado.permiteRendirFinal();
+    }
+
     // Consultas Estadísticas
     public int getCantidadFinalesRendidos() {
         return finales.size();
