@@ -23,6 +23,11 @@ public class HistorialAcademico {
         }
     }
 
+    // Getters
+    public PlanEstudios getPlanEstudios() {
+        return planEstudios;
+    }
+
     // Validación de correlatividades
     private boolean tieneCorrelativasRegularizadas(Materia materia) {
         for (Materia correlativa : materia.getCorrelativas()) {
