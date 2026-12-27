@@ -30,25 +30,26 @@ public class SituacionAcademica {
         estado = estado.regularizar();
     }
 
-    public void promocionar(double nota, LocalDate fecha, boolean correlativasAprobadas) throws TransicionInvalidaException  {
+    public void promocionar(double nota, LocalDate fecha, Optional<LocalDate> fechaConfirmacion) {
         RegistroPromocion registro = new RegistroPromocion(nota, fecha);
-        EstadoMateria nuevoEstado = estado.promocionar(correlativasAprobadas);
-
-        if (correlativasAprobadas)
-            registro.confirmar(fecha);
-
+        EstadoMateria nuevoEstado = estado.promocionar(fechaConfirmacion.isPresent());
+        if (fechaConfirmacion.isPresent())
+            registro.confirmar(fechaConfirmacion.get());
         promocion = registro;
         estado = nuevoEstado;
     }
 
-    public void registrarFinal(double nota, LocalDate fecha) throws TransicionInvalidaException {
+    public void registrarFinal(double nota, LocalDate fecha) {
         RegistroFinal registro = new RegistroFinal(nota, fecha);
+        EstadoMateria nuevoEstado;
         if (registro.estaAprobada()) {
-            this.estado = estado.aprobarFinal();
+            nuevoEstado = estado.aprobarFinal();
+            validarFechaAprobacion(fecha);
         } else {
-            this.estado = estado.desaprobarFinal();
+            nuevoEstado = estado.desaprobarFinal();
         }
         finales.add(registro);
+        estado = nuevoEstado;
     }
 
     public void confirmarPromocion(LocalDate fecha) throws TransicionInvalidaException {
@@ -107,4 +108,32 @@ public class SituacionAcademica {
             return Optional.of(finales.getLast());
         return Optional.empty();
     }
+
+    // Implementación con flatMap
+    public Optional<LocalDate> getFechaAprobacion() {
+        return getEvaluacionAprobada().flatMap(RegistroEvaluacion::getFechaAprobacion);
+    }
+
+    /* Implementación sin flatMap
+    public Optional<LocalDate> getFechaAprobacion() {
+        Optional<RegistroEvaluacion> evaluacion = getEvaluacionAprobada();
+        if (evaluacion.isPresent())
+            return evaluacion.get().getFechaAprobacion();
+        return Optional.empty();
+    }
+     */
+
+    public Optional<LocalDate> getFechaPromocion() {
+        if (promocion == null)
+            return Optional.empty();
+        return Optional.of(promocion.getFecha());
+    }
+
+    private void validarFechaAprobacion(LocalDate fecha) {
+        for (RegistroFinal registro : finales) {
+            if (registro.getFecha().isAfter(fecha))
+                throw new IllegalArgumentException("La aprobación no puede ser anterior a un final rendido");
+        }
+    }
+
 }

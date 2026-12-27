@@ -8,6 +8,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -78,5 +79,19 @@ class RegistroFinalTest {
     void determinarAprobacionSegunNota(double nota, boolean esperado) {
         RegistroFinal registro = new RegistroFinal(nota, fecha);
         assertEquals(esperado, registro.estaAprobada());
+    }
+
+    // Fecha de aprobación
+    @Test
+    void obtenerFechaAprobacionDeFinalAprobado() {
+        LocalDate fecha = LocalDate.of(2026, 12, 10);
+        RegistroFinal registro = new RegistroFinal(7, fecha);
+        assertEquals(Optional.of(fecha), registro.getFechaAprobacion());
+    }
+
+    @Test
+    void finalDesaprobadoNoTieneFechaAprobacion() {
+        RegistroFinal registro = new RegistroFinal(3, LocalDate.of(2026, 12, 10));
+        assertTrue(registro.getFechaAprobacion().isEmpty());
     }
 }

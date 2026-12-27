@@ -2,6 +2,7 @@ package io.github.sebafloresaced.uniplanner.modelo.registros;
 
 import java.time.LocalDate;
 import java.util.Objects;
+import java.util.Optional;
 
 public class RegistroPromocion extends RegistroEvaluacion {
     private LocalDate fechaConfirmacion;
@@ -25,6 +26,11 @@ public class RegistroPromocion extends RegistroEvaluacion {
             throw new IllegalArgumentException("La confirmación no puede ser anterior a la promoción");
 
         fechaConfirmacion = fecha;
+    }
+
+    @Override
+    public Optional<LocalDate> getFechaAprobacion() {
+        return Optional.ofNullable(fechaConfirmacion);
     }
 
 }

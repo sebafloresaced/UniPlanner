@@ -7,6 +7,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -101,5 +102,35 @@ class RegistroPromocionTest {
         assertDoesNotThrow(
                 () -> promocion.confirmar(fechaConfirmacion));
         assertTrue(promocion.estaAprobada());
+    }
+
+    // Fecha de aprobación
+    @Test
+    void promocionPendienteNoTieneFechaAprobacion() {
+        RegistroPromocion registro = new RegistroPromocion(
+                8, LocalDate.of(2026, 11, 20));
+
+        assertTrue(registro.getFechaAprobacion().isEmpty());
+    }
+
+    @Test
+    void obtenerFechaAprobacionDePromocionConfirmada() {
+        LocalDate fecha = LocalDate.of(2026, 11, 20);
+        LocalDate confirmacion = LocalDate.of(2026, 12, 10);
+        RegistroPromocion registro = new RegistroPromocion(8, fecha);
+        registro.confirmar(confirmacion);
+        assertEquals(Optional.of(confirmacion), registro.getFechaAprobacion());
+    }
+
+    @Test
+    void conservarFechaOriginalAlConfirmarPromocion() {
+        LocalDate fecha = LocalDate.of(2026, 11, 20);
+        LocalDate confirmacion = LocalDate.of(2026, 12, 10);
+        RegistroPromocion registro = new RegistroPromocion(8, fecha);
+        registro.confirmar(confirmacion);
+        assertAll(
+                () -> assertEquals(fecha, registro.getFecha()),
+                () -> assertEquals(Optional.of(confirmacion), registro.getFechaAprobacion())
+        );
     }
 }

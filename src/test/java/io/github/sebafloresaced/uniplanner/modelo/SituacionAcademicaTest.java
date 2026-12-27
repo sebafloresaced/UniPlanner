@@ -10,6 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -284,5 +285,118 @@ class SituacionAcademicaTest {
         prepararMateriaAprobadaPorFinal();
         assertThrows(UnsupportedOperationException.class, () -> situacion.getFinales().clear());
         assertEquals(1, situacion.getCantidadFinalesRendidos());
+    }
+
+    // Fechas de aprobación y promoción
+    @Test
+    void materiaSinIniciarNoTieneFechaAprobacion() {
+        assertTrue(situacion.getFechaAprobacion().isEmpty());
+    }
+
+    @Test
+    void materiaSinPromocionarNoTieneFechaPromocion() {
+        assertTrue(situacion.getFechaPromocion().isEmpty());
+    }
+
+    @Test
+    void obtenerFechaAprobacionPorFinal() {
+        LocalDate fecha = LocalDate.of(2026, 12, 10);
+        situacion.iniciarCursada();
+        situacion.regularizar();
+        situacion.registrarFinal(7, fecha);
+        assertEquals(Optional.of(fecha), situacion.getFechaAprobacion());
+    }
+
+    @Test
+    void obtenerFechaDePromocionPendiente() {
+        LocalDate fecha = LocalDate.of(2026, 11, 20);
+        situacion.iniciarCursada();
+        situacion.promocionar(8, fecha, Optional.empty());
+        assertAll(
+                () -> assertEquals(Optional.of(fecha), situacion.getFechaPromocion()),
+                () -> assertTrue(situacion.getFechaAprobacion().isEmpty())
+        );
+    }
+
+    @Test
+    void obtenerFechasDePromocionConfirmada() {
+        LocalDate fecha = LocalDate.of(2026, 11, 20);
+        LocalDate confirmacion = LocalDate.of(2026, 12, 10);
+        situacion.iniciarCursada();
+        situacion.promocionar(8, fecha, Optional.of(confirmacion));
+        assertAll(
+                () -> assertEquals(Optional.of(fecha), situacion.getFechaPromocion()),
+                () -> assertEquals(Optional.of(confirmacion), situacion.getFechaAprobacion())
+        );
+    }
+
+    // Validación cronológica
+    @Test
+    void permitirAplazosFueraDeOrdenCronologico() {
+        situacion.iniciarCursada();
+        situacion.regularizar();
+        situacion.registrarFinal(2, LocalDate.of(2026, 12, 20));
+        situacion.registrarFinal(3, LocalDate.of(2026, 12, 10));
+        assertAll(
+                () -> assertEquals(2, situacion.getCantidadAplazos()),
+                () -> assertEquals(2, situacion.getCantidadFinalesRendidos()),
+                () -> assertFalse(situacion.tieneMateriaAprobada())
+        );
+    }
+
+    @Test
+    void rechazarAprobacionAnteriorAUnAplazo() {
+        situacion.iniciarCursada();
+        situacion.regularizar();
+        situacion.registrarFinal(2, LocalDate.of(2026, 12, 20));
+        assertThrows(IllegalArgumentException.class,
+                () -> situacion.registrarFinal(8, LocalDate.of(2026, 12, 10)));
+        assertAll(
+                () -> assertFalse(situacion.tieneMateriaAprobada()),
+                () -> assertTrue(situacion.permiteRendirFinal()),
+                () -> assertEquals(1, situacion.getCantidadFinalesRendidos()),
+                () -> assertTrue(situacion.getFechaAprobacion().isEmpty())
+        );
+    }
+
+    @Test
+    void rechazarAprobacionAnteriorACualquierAplazo() {
+        situacion.iniciarCursada();
+        situacion.regularizar();
+        situacion.registrarFinal(2, LocalDate.of(2026, 12, 20));
+        situacion.registrarFinal(3, LocalDate.of(2026, 12, 5));
+        assertThrows(IllegalArgumentException.class,
+                () -> situacion.registrarFinal(7, LocalDate.of(2026, 12, 10)));
+        assertEquals(2, situacion.getCantidadFinalesRendidos());
+    }
+
+    @Test
+    void permitirAprobacionPosteriorATodosLosAplazos() {
+        situacion.iniciarCursada();
+        situacion.regularizar();
+        situacion.registrarFinal(2, LocalDate.of(2026, 12, 15));
+        situacion.registrarFinal(3, LocalDate.of(2026, 12, 5));
+        situacion.registrarFinal(8, LocalDate.of(2026, 12, 20));
+        assertAll(
+                () -> assertTrue(situacion.tieneMateriaAprobada()),
+                () -> assertEquals(3, situacion.getCantidadFinalesRendidos()),
+                () -> assertEquals(2, situacion.getCantidadAplazos())
+        );
+    }
+
+    @Test
+    void rechazarConfirmacionAnteriorALaPromocionSinModificarEstado() {
+        situacion.iniciarCursada();
+        assertThrows(IllegalArgumentException.class,
+                () -> situacion.promocionar(
+                        8,
+                        LocalDate.of(2026, 11, 20),
+                        Optional.of(LocalDate.of(2026, 11, 10))
+                ));
+        assertAll(
+                () -> assertFalse(situacion.tieneMateriaAprobada()),
+                () -> assertFalse(situacion.tienePromocionPendiente()),
+                () -> assertTrue(situacion.getFechaPromocion().isEmpty())
+        );
     }
 }

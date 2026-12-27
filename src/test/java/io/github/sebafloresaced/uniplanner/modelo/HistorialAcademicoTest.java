@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -363,5 +364,89 @@ class HistorialAcademicoTest {
     @Test
     void obtenerPlanEstudiosCorrectamente() {
         assertSame(plan, historial.getPlanEstudios());
+    }
+
+    // Validación cronológica de correlativas
+    @Test
+    void confirmarPromocionConFinalCargadoFueraDeOrden() {
+        regularizarMateria("A");
+        promocionarMateria("B", 8);
+        historial.registrarFinal("A", 7, LocalDate.of(2026, 11, 10));
+        assertAll(
+                () -> assertEquals(2, historial.getCantidadMateriasAprobadas()),
+                () -> assertTrue(historial.getPromocionesPendientes().isEmpty()),
+                () -> assertEquals(7.5, historial.getPromedioSinAplazos(), DELTA)
+        );
+    }
+
+    @Test
+    void rechazarFinalAnteriorALaAprobacionDeCorrelativas() {
+        promocionarMateria("A", 8);
+        regularizarMateria("B");
+        assertThrows(IllegalArgumentException.class,
+                () -> historial.registrarFinal("B", 7, LocalDate.of(2026, 11, 10)));
+        assertAll(
+                () -> assertEquals(1, historial.getCantidadMateriasAprobadas()),
+                () -> assertTrue(historial.puedeRendirFinal("B")),
+                () -> assertEquals(8, historial.getPromedioConAplazos(), DELTA)
+        );
+    }
+
+    @Test
+    void rechazarAplazoAnteriorALaAprobacionDeCorrelativas() {
+        promocionarMateria("A", 8);
+        regularizarMateria("B");
+        assertThrows(IllegalArgumentException.class,
+                () -> historial.registrarFinal("B", 2, LocalDate.of(2026, 11, 10)));
+        assertEquals(8, historial.getPromedioConAplazos(), DELTA);
+    }
+
+    @Test
+    void permitirFinalEnMismaFechaDeAprobacionDeCorrelativa() {
+        promocionarMateria("A", 8);
+        regularizarMateria("B");
+        historial.registrarFinal("B", 7, PROMOCION);
+        assertEquals(2, historial.getCantidadMateriasAprobadas());
+    }
+
+    @Test
+    void confirmarPromocionesEncadenadasConFechasDesordenadas() {
+        prepararPromocionesEnCadena();
+        historial.registrarFinal("A", 6, LocalDate.of(2026, 11, 10));
+        assertAll(
+                () -> assertEquals(5, historial.getCantidadMateriasAprobadas()),
+                () -> assertTrue(historial.getPromocionesPendientes().isEmpty()),
+                () -> assertEquals(100, historial.getPorcentajeAvance(), DELTA),
+                () -> assertEquals(8, historial.getPromedioSinAplazos(), DELTA)
+        );
+    }
+
+    @Test
+    void considerarFechaDeLaUltimaCorrelativaAprobada() {
+        promocionarMateria("A", 8);
+        regularizarMateria("B");
+        regularizarMateria("C");
+        historial.registrarFinal("B", 7, PRIMER_FINAL);
+        historial.registrarFinal("C", 9, SEGUNDO_FINAL);
+        regularizarMateria("D");
+        assertThrows(IllegalArgumentException.class,
+                () -> historial.registrarFinal("D", 8, LocalDate.of(2026, 12, 15)));
+        assertTrue(historial.puedeRendirFinal("D"));
+    }
+
+    @Test
+    void conservarFechaPromocionSiCorrelativaSeAproboAntes() {
+        regularizarMateria("A");
+        promocionarMateria("B", 8);
+        historial.registrarFinal("A", 7, LocalDate.of(2026, 11, 10));
+        assertEquals(Optional.of(PROMOCION), historial.getFechaAprobacion("B"));
+    }
+
+    @Test
+    void utilizarFechaCorrelativaSiSeAproboDespues() {
+        regularizarMateria("A");
+        promocionarMateria("B", 8);
+        historial.registrarFinal("A", 7, PRIMER_FINAL);
+        assertEquals(Optional.of(PRIMER_FINAL), historial.getFechaAprobacion("B"));
     }
 }

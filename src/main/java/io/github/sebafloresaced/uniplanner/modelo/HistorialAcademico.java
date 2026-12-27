@@ -71,37 +71,64 @@ public class HistorialAcademico {
         obtenerSituacion(codigo).regularizar();
     }
 
-    public void promocionar(String codigo, double nota, LocalDate fecha) throws TransicionInvalidaException {
+    public void promocionar(String codigo, double nota, LocalDate fecha) {
         Materia materia = planEstudios.buscarMateria(codigo);
         SituacionAcademica situacion = situaciones.get(materia);
-        situacion.promocionar(nota, fecha, tieneCorrelativasAprobadas(materia));
+        Optional<LocalDate> fechaConfirmacion = Optional.empty();
+        if (tieneCorrelativasAprobadas(materia)) {
+            fechaConfirmacion = Optional.of(calcularFechaConfirmacion(materia, fecha));
+        }
+        situacion.promocionar(nota, fecha, fechaConfirmacion);
         if (situacion.tieneMateriaAprobada())
-            confirmarPromocionesPendientes(materia, fecha);
+            confirmarPromocionesPendientes(materia);
     }
 
-    public void registrarFinal(String codigo, double nota, LocalDate fecha)
-            throws CorrelativasInsuficientesException, TransicionInvalidaException {
-
+    public void registrarFinal(String codigo, double nota, LocalDate fecha) {
         Materia materia = planEstudios.buscarMateria(codigo);
-        if (!tieneCorrelativasAprobadas(materia))
-            throw new CorrelativasInsuficientesException("No cumple las correlativas necesarias para rendir");
+        LocalDate ultimaFecha = getUltimaFechaAprobacionCorrelativas(materia).orElse(fecha);
+        if (fecha.isBefore(ultimaFecha))
+            throw new IllegalArgumentException("El final no puede ser anterior a la aprobación de sus correlativas");
         SituacionAcademica situacion = situaciones.get(materia);
         situacion.registrarFinal(nota, fecha);
         if (situacion.tieneMateriaAprobada())
-            confirmarPromocionesPendientes(materia, fecha);
+            confirmarPromocionesPendientes(materia);
     }
 
-    private void confirmarPromocionesPendientes(Materia aprobada, LocalDate fecha) throws TransicionInvalidaException {
+    private void confirmarPromocionesPendientes(Materia aprobada) {
         for (Materia materia : situaciones.keySet()) {
             SituacionAcademica situacion = situaciones.get(materia);
-
             if (situacion.tienePromocionPendiente()
                     && materia.getCorrelativas().contains(aprobada)
                     && tieneCorrelativasAprobadas(materia)) {
-                situacion.confirmarPromocion(fecha);
-                confirmarPromocionesPendientes(materia, fecha);
+                LocalDate fechaPromocion = situacion.getFechaPromocion().orElseThrow();
+                LocalDate fechaConfirmacion = calcularFechaConfirmacion(materia, fechaPromocion);
+                situacion.confirmarPromocion(fechaConfirmacion);
+                confirmarPromocionesPendientes(materia);
             }
         }
+    }
+
+    private Optional<LocalDate> getUltimaFechaAprobacionCorrelativas(Materia materia) {
+        LocalDate ultimaFecha = null;
+        for (Materia correlativa : materia.getCorrelativas()) {
+            SituacionAcademica situacion = situaciones.get(correlativa);
+            LocalDate fecha = situacion.getFechaAprobacion()
+                    .orElseThrow(() -> new CorrelativasInsuficientesException("La correlativa no está aprobada"));
+            if (ultimaFecha == null || fecha.isAfter(ultimaFecha))
+                ultimaFecha = fecha;
+        }
+        return Optional.ofNullable(ultimaFecha);
+    }
+
+    private LocalDate calcularFechaConfirmacion(Materia materia, LocalDate fechaPromocion) {
+        LocalDate ultimaFecha = getUltimaFechaAprobacionCorrelativas(materia).orElse(fechaPromocion);
+        if (ultimaFecha.isAfter(fechaPromocion))
+            return ultimaFecha;
+        return fechaPromocion;
+    }
+
+    public Optional<LocalDate> getFechaAprobacion(String codigo) {
+        return obtenerSituacion(codigo).getFechaAprobacion();
     }
 
     // Consultas
