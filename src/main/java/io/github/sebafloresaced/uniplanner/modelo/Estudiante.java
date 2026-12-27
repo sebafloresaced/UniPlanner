@@ -60,10 +60,6 @@ public class Estudiante {
         return getNombre() + " " + getApellido();
     }
 
-    public HistorialAcademico getHistorialAcademico() {
-        return historialAcademico;
-    }
-
     public PlanEstudios getPlanEstudios() {
         return historialAcademico.getPlanEstudios();
     }
@@ -86,4 +82,15 @@ public class Estudiante {
         return getNombreCompleto() + " - Legajo: " + legajo;
     }
 
+    public int getCantidadMateriasAprobadas() {
+        return historialAcademico.getCantidadMateriasAprobadas();
+    }
+
+    public boolean puedeCursar(String codigo) {
+        return historialAcademico.puedeCursar(codigo);
+    }
+
+    public boolean puedeRendirFinal(String codigo) {
+        return historialAcademico.puedeRendirFinal(codigo);
+    }
 }
