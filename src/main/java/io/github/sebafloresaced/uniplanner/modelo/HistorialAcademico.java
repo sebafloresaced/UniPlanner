@@ -8,16 +8,14 @@ import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroFinal;
 import java.time.LocalDate;
 import java.util.*;
 
-public class HistorialAcademico {
+public class HistorialAcademico implements Cloneable {
     private final PlanEstudios planEstudios;
-    private final Map<Materia, SituacionAcademica> situaciones = new HashMap<>();
+    private Map<Materia, SituacionAcademica> situaciones = new HashMap<>();
 
     public HistorialAcademico(PlanEstudios planEstudios) {
         this.planEstudios = Objects.requireNonNull(planEstudios);
-
         if (!planEstudios.estaCerrado())
             throw new IllegalStateException("El plan de estudios debe estar cerrado");
-
         for (Materia materia : planEstudios.getMaterias()) {
             situaciones.put(materia, new SituacionAcademica());
         }
@@ -71,7 +69,7 @@ public class HistorialAcademico {
         obtenerSituacion(codigo).regularizar();
     }
 
-    public void promocionar(String codigo, double nota, LocalDate fecha) {
+    private void promocionarInterno(String codigo, double nota, LocalDate fecha) {
         Materia materia = planEstudios.buscarMateria(codigo);
         SituacionAcademica situacion = situaciones.get(materia);
         Optional<LocalDate> fechaConfirmacion = Optional.empty();
@@ -83,7 +81,13 @@ public class HistorialAcademico {
             confirmarPromocionesPendientes(materia);
     }
 
-    public void registrarFinal(String codigo, double nota, LocalDate fecha) {
+    public void promocionar(String codigo, double nota, LocalDate fecha) {
+        HistorialAcademico copia = this.clone();
+        copia.promocionarInterno(codigo, nota, fecha);
+        this.situaciones = copia.situaciones;
+    }
+
+    private void registrarFinalInterno(String codigo, double nota, LocalDate fecha) {
         Materia materia = planEstudios.buscarMateria(codigo);
         LocalDate ultimaFecha = getUltimaFechaAprobacionCorrelativas(materia).orElse(fecha);
         if (fecha.isBefore(ultimaFecha))
@@ -92,6 +96,12 @@ public class HistorialAcademico {
         situacion.registrarFinal(nota, fecha);
         if (situacion.tieneMateriaAprobada())
             confirmarPromocionesPendientes(materia);
+    }
+
+    public void registrarFinal(String codigo, double nota, LocalDate fecha) {
+        HistorialAcademico copia = this.clone();
+        copia.registrarFinalInterno(codigo, nota, fecha);
+        this.situaciones = copia.situaciones;
     }
 
     private void confirmarPromocionesPendientes(Materia aprobada) {
@@ -216,6 +226,20 @@ public class HistorialAcademico {
     // Auxiliar
     private SituacionAcademica obtenerSituacion(String codigo) {
         return situaciones.get(planEstudios.buscarMateria(codigo));
+    }
+
+    @Override
+    public HistorialAcademico clone() {
+        try {
+            HistorialAcademico clon = (HistorialAcademico) super.clone();
+            clon.situaciones = new HashMap<>();
+            for (Map.Entry<Materia, SituacionAcademica> entrada : situaciones.entrySet()) {
+                clon.situaciones.put(entrada.getKey(), entrada.getValue().clone());
+            }
+            return clon;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 
 }

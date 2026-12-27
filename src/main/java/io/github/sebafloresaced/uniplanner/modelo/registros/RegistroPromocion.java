@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.Objects;
 import java.util.Optional;
 
-public class RegistroPromocion extends RegistroEvaluacion {
+public class RegistroPromocion extends RegistroEvaluacion implements Cloneable {
     private LocalDate fechaConfirmacion;
 
     public RegistroPromocion(double nota, LocalDate fecha) {
@@ -31,6 +31,15 @@ public class RegistroPromocion extends RegistroEvaluacion {
     @Override
     public Optional<LocalDate> getFechaAprobacion() {
         return Optional.ofNullable(fechaConfirmacion);
+    }
+
+    @Override
+    public RegistroPromocion clone() {
+        try {
+            return (RegistroPromocion) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 
 }

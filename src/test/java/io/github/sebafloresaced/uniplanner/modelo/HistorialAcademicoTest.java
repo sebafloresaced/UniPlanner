@@ -449,4 +449,75 @@ class HistorialAcademicoTest {
         historial.registrarFinal("A", 7, PRIMER_FINAL);
         assertEquals(Optional.of(PRIMER_FINAL), historial.getFechaAprobacion("B"));
     }
+
+    // Clonación
+    @Test
+    void clonCompartePlanEstudios() {
+        HistorialAcademico clon = historial.clone();
+
+        assertSame(historial.getPlanEstudios(), clon.getPlanEstudios());
+    }
+
+    @Test
+    void clonTieneSituacionesIndependientes() {
+        HistorialAcademico clon = historial.clone();
+
+        clon.iniciarCursada("A");
+
+        assertTrue(historial.puedeCursar("A"));
+        assertFalse(clon.puedeCursar("A"));
+    }
+
+    @Test
+    void clonTienePromocionesEncadenadasIndependientes() {
+        prepararPromocionesEnCadena();
+        HistorialAcademico clon = historial.clone();
+        clon.registrarFinal("A", 8, PRIMER_FINAL);
+        assertAll(
+                () -> assertEquals(5, clon.getCantidadMateriasAprobadas()),
+                () -> assertEquals(0, historial.getCantidadMateriasAprobadas()),
+                () -> assertEquals(4, historial.getPromocionesPendientes().size())
+        );
+    }
+
+    // Atomicidad
+    @Test
+    void conservarHistorialAlRegistrarFinalInvalido() {
+        prepararPromocionesEnCadena();
+        assertThrows(IllegalArgumentException.class,
+                () -> historial.registrarFinal("A", 11, PRIMER_FINAL));
+        assertAll(
+                () -> assertEquals(0, historial.getCantidadMateriasAprobadas()),
+                () -> assertEquals(4, historial.getPromocionesPendientes().size()),
+                () -> assertTrue(historial.puedeRendirFinal("A")),
+                () -> assertEquals(0, historial.getPromedioConAplazos(), DELTA)
+        );
+    }
+
+    @Test
+    void conservarHistorialAlPromocionarConNotaInvalida() {
+        historial.iniciarCursada("A");
+        assertThrows(IllegalArgumentException.class,
+                () -> historial.promocionar("A", -1, PROMOCION));
+        assertAll(
+                () -> assertEquals(0, historial.getCantidadMateriasAprobadas()),
+                () -> assertFalse(historial.puedeCursar("A")),
+                () -> assertTrue(historial.getPromocionesPendientes().isEmpty())
+        );
+        assertDoesNotThrow(() -> historial.promocionar("A", 8, PROMOCION));
+    }
+
+    @Test
+    void conservarHistorialAlRechazarSegundoFinalAprobado() {
+        regularizarMateria("A");
+        historial.registrarFinal("A", 7, PRIMER_FINAL);
+        assertThrows(TransicionInvalidaException.class,
+                () -> historial.registrarFinal("A", 9, SEGUNDO_FINAL));
+        assertAll(
+                () -> assertEquals(1, historial.getCantidadMateriasAprobadas()),
+                () -> assertEquals(7, historial.getPromedioConAplazos(), DELTA),
+                () -> assertEquals(Optional.of(PRIMER_FINAL), historial.getFechaAprobacion("A"))
+        );
+    }
+
 }

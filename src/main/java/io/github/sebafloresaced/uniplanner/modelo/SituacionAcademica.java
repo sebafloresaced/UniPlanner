@@ -12,9 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class SituacionAcademica {
+public class SituacionAcademica implements  Cloneable {
     private EstadoMateria estado = new SinIniciar();
-    private final List<RegistroFinal> finales = new ArrayList<>();
+    private List<RegistroFinal> finales = new ArrayList<>();
     private RegistroPromocion promocion;
 
     // Transiciones
@@ -133,6 +133,19 @@ public class SituacionAcademica {
         for (RegistroFinal registro : finales) {
             if (registro.getFecha().isAfter(fecha))
                 throw new IllegalArgumentException("La aprobación no puede ser anterior a un final rendido");
+        }
+    }
+
+    @Override
+    public SituacionAcademica clone() {
+        try {
+            SituacionAcademica clon = (SituacionAcademica) super.clone();
+            clon.finales = new ArrayList<>(finales);
+            if (promocion != null)
+                clon.promocion = promocion.clone();
+            return clon;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
         }
     }
 

@@ -40,12 +40,12 @@ class SituacionAcademicaTest {
 
     private void prepararMateriaPromocionada() {
         prepararMateriaEnCurso();
-        situacion.promocionar(8, fechaPromocion, true);
+        situacion.promocionar(8, fechaPromocion, Optional.of(fechaPromocion));
     }
 
     private void prepararPromocionPendiente() {
         prepararMateriaEnCurso();
-        situacion.promocionar(8, fechaPromocion, false);
+        situacion.promocionar(8, fechaPromocion, Optional.empty());
     }
 
     private void prepararMateriaAprobadaPorFinal() {
@@ -159,7 +159,7 @@ class SituacionAcademicaTest {
     @Test
     void rechazarPromocionSinCursar() {
         assertThrows(TransicionInvalidaException.class,
-                () -> situacion.promocionar(8, fechaPromocion, true));
+                () -> situacion.promocionar(8, fechaPromocion, Optional.of(fechaPromocion)));
         assertFalse(situacion.tieneMateriaAprobada());
     }
 
@@ -397,6 +397,42 @@ class SituacionAcademicaTest {
                 () -> assertFalse(situacion.tieneMateriaAprobada()),
                 () -> assertFalse(situacion.tienePromocionPendiente()),
                 () -> assertTrue(situacion.getFechaPromocion().isEmpty())
+        );
+    }
+
+    // Clonación
+    @Test
+    void clonEsInstanciaDiferente() {
+        SituacionAcademica clon = situacion.clone();
+
+        assertNotSame(situacion, clon);
+    }
+
+    @Test
+    void clonTienePromocionIndependiente() {
+        prepararPromocionPendiente();
+
+        SituacionAcademica clon = situacion.clone();
+
+        clon.confirmarPromocion(fechaPromocion.plusDays(10));
+
+        assertAll(
+                () -> assertTrue(clon.tieneMateriaAprobada()),
+                () -> assertFalse(situacion.tieneMateriaAprobada()),
+                () -> assertTrue(situacion.tienePromocionPendiente())
+        );
+    }
+
+    @Test
+    void clonTieneFinalesIndependientes() {
+        situacion.iniciarCursada();
+        situacion.regularizar();
+        SituacionAcademica clon = situacion.clone();
+        clon.registrarFinal(7, LocalDate.of(2026, 12, 10));
+        assertAll(
+                () -> assertEquals(1, clon.getCantidadFinalesRendidos()),
+                () -> assertEquals(0, situacion.getCantidadFinalesRendidos()),
+                () -> assertFalse(situacion.tieneMateriaAprobada())
         );
     }
 }
