@@ -1,6 +1,7 @@
 package io.github.sebafloresaced.uniplanner.modelo;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class Estudiante {
     private final String nombre;
@@ -35,8 +36,36 @@ public class Estudiante {
         historialAcademico.registrarFinal(codigo, nota, fecha);
     }
 
+    public void desaprobarCursada(String codigo) {
+        historialAcademico.desaprobarCursada(codigo);
+    }
+
+    public void promocionar(String codigo, double nota, LocalDate fecha) {
+        historialAcademico.promocionar(codigo, nota, fecha);
+    }
+
     public double getPromedioConAplazos() {
         return historialAcademico.getPromedioConAplazos();
+    }
+
+    public double getPromedioSinAplazos() {
+        return historialAcademico.getPromedioSinAplazos();
+    }
+
+    public int getCantidadFinalesPendientes() {
+        return historialAcademico.getCantidadFinalesPendientes();
+    }
+
+    public List<Materia> getMateriasHabilitadas() {
+        return historialAcademico.getMateriasHabilitadas();
+    }
+
+    public List<Materia> getFinalesHabilitados() {
+        return historialAcademico.getFinalesHabilitados();
+    }
+
+    public List<Materia> getPromocionesPendientes() {
+        return historialAcademico.getPromocionesPendientes();
     }
 
     public double getPorcentajeAvance() {
