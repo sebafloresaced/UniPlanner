@@ -7,6 +7,7 @@ import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroFinal;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.function.Consumer;
 
 public class HistorialAcademico implements Cloneable {
     private final PlanEstudios planEstudios;
@@ -82,9 +83,7 @@ public class HistorialAcademico implements Cloneable {
     }
 
     public void promocionar(String codigo, double nota, LocalDate fecha) {
-        HistorialAcademico copia = this.clone();
-        copia.promocionarInterno(codigo, nota, fecha);
-        this.situaciones = copia.situaciones;
+        ejecutarAtomicamente(copia -> copia.promocionarInterno(codigo, nota, fecha));
     }
 
     private void registrarFinalInterno(String codigo, double nota, LocalDate fecha) {
@@ -99,9 +98,7 @@ public class HistorialAcademico implements Cloneable {
     }
 
     public void registrarFinal(String codigo, double nota, LocalDate fecha) {
-        HistorialAcademico copia = this.clone();
-        copia.registrarFinalInterno(codigo, nota, fecha);
-        this.situaciones = copia.situaciones;
+        ejecutarAtomicamente(copia -> copia.registrarFinalInterno(codigo, nota, fecha));
     }
 
     private void confirmarPromocionesPendientes(Materia aprobada) {
@@ -240,6 +237,12 @@ public class HistorialAcademico implements Cloneable {
         } catch (CloneNotSupportedException e) {
             throw new AssertionError(e);
         }
+    }
+
+    private void ejecutarAtomicamente(Consumer<HistorialAcademico> operacion) {
+        HistorialAcademico copia = this.clone();
+        operacion.accept(copia);
+        this.situaciones = copia.situaciones;
     }
 
 }
