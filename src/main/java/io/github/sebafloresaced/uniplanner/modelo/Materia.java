@@ -91,4 +91,20 @@ public class Materia implements Cloneable {
     public Set<Materia> getCorrelativas() {
         return Set.copyOf(correlativas);
     }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public int getAnio() {
+        return anio;
+    }
+
+    public int getCuatrimestre() {
+        return cuatrimestre;
+    }
+
+    public int getHorasSemanales() {
+        return horasSemanales;
+    }
 }
