@@ -152,8 +152,6 @@ public class HistorialAcademico {
     }
 
     public double getPorcentajeAvance() {
-        if (situaciones.isEmpty())
-            return 0.0;
         return 100.0 * getCantidadMateriasAprobadas() / situaciones.size();
     }
 
