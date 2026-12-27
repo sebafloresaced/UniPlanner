@@ -1,0 +1,2043 @@
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaCircularException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaCircularException.java
+index f678ce1..5ba6db2 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaCircularException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaCircularException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando un requisito crea una dependencia circular directa o indirecta.
++ */
+ public class CorrelativaCircularException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param mensaje descripción del error
++     */
+     public CorrelativaCircularException(String mensaje) {
+         super(mensaje);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaDuplicadaException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaDuplicadaException.java
+index e02ef2b..c9836da 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaDuplicadaException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativaDuplicadaException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando se repite una correlativa directa.
++ */
+ public class CorrelativaDuplicadaException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param message descripción del error
++     */
+     public CorrelativaDuplicadaException(String message) {
+         super(message);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativasInsuficientesException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativasInsuficientesException.java
+index f914686..c96f7db 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativasInsuficientesException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/CorrelativasInsuficientesException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando faltan requisitos para cursar o rendir.
++ */
+ public class CorrelativasInsuficientesException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param message descripción del error
++     */
+     public CorrelativasInsuficientesException(String message) {
+         super(message);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaDuplicadaException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaDuplicadaException.java
+index b5b3532..75e1a4a 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaDuplicadaException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaDuplicadaException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando se intenta registrar otro ejemplar de un código existente.
++ */
+ public class MateriaDuplicadaException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param message descripción del error
++     */
+     public MateriaDuplicadaException(String message) {
+         super(message);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaNoEncontradaException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaNoEncontradaException.java
+index 8570a2d..c756689 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaNoEncontradaException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/MateriaNoEncontradaException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando el código solicitado no pertenece al plan.
++ */
+ public class MateriaNoEncontradaException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param message descripción del error
++     */
+     public MateriaNoEncontradaException(String message) {
+         super(message);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/PlanCerradoException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/PlanCerradoException.java
+index e49bb3a..9abc60e 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/PlanCerradoException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/PlanCerradoException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando se intenta modificar un plan cerrado.
++ */
+ public class PlanCerradoException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param message descripción del error
++     */
+     public PlanCerradoException(String message) {
+         super(message);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/TransicionInvalidaException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/TransicionInvalidaException.java
+index 2685e46..3f202a1 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/TransicionInvalidaException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/TransicionInvalidaException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Se lanza cuando el estado actual impide la operación solicitada.
++ */
+ public class TransicionInvalidaException extends UniPlannerException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param mensaje descripción del error
++     */
+     public TransicionInvalidaException(String mensaje) {
+         super(mensaje);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/UniPlannerException.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/UniPlannerException.java
+index 1cb7478..c4f4ee5 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/UniPlannerException.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/UniPlannerException.java
+@@ -1,6 +1,14 @@
+ package io.github.sebafloresaced.uniplanner.excepciones;
+ 
++/**
++ * Excepción base no comprobada para las reglas académicas de UniPlanner.
++ */
+ public class UniPlannerException extends RuntimeException {
++    /**
++     * Crea la excepción con el detalle del problema.
++     *
++     * @param message descripción del error
++     */
+     public UniPlannerException(String message) {
+         super(message);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/package-info.java b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/package-info.java
+new file mode 100644
+index 0000000..0f8c99f
+--- /dev/null
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/excepciones/package-info.java
+@@ -0,0 +1,5 @@
++/**
++ * Excepciones de dominio para planes, correlativas y transiciones académicas. Todas derivan de
++ * {@link io.github.sebafloresaced.uniplanner.excepciones.UniPlannerException}.
++ */
++package io.github.sebafloresaced.uniplanner.excepciones;
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Estudiante.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Estudiante.java
+index f77376f..db5e27d 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Estudiante.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Estudiante.java
+@@ -3,12 +3,33 @@ package io.github.sebafloresaced.uniplanner.modelo;
+ import java.time.LocalDate;
+ import java.util.List;
+ 
++/**
++ * Identifica al estudiante por su legajo y delega sus operaciones en un {@link
++ * HistorialAcademico} propio. Dos estudiantes pueden compartir el plan y progresar de forma
++ * independiente.
++ */
+ public class Estudiante {
++    /** Nombre de pila. */
+     private final String nombre;
++    /** Apellido del estudiante. */
+     private final String apellido;
++    /** Identificador que determina la igualdad entre estudiantes. */
+     private final String legajo;
++    /** Progreso individual en el plan elegido. */
+     private final HistorialAcademico historialAcademico;
+ 
++    /**
++     * Crea un estudiante con todas las materias sin iniciar.
++     *
++     * @param nombre nombre de pila
++     * @param apellido apellido del estudiante
++     * @param legajo identificador del estudiante
++     * @param planEstudios plan cerrado que define las materias y sus correlativas
++     * @throws IllegalArgumentException si el nombre, el apellido o el legajo son nulos o están en
++     *         blanco
++     * @throws NullPointerException si el plan es nulo
++     * @throws IllegalStateException si el plan sigue abierto
++     */
+     public Estudiante(String nombre, String apellido, String legajo, PlanEstudios planEstudios) {
+         if (nombre == null || nombre.isBlank())
+             throw new IllegalArgumentException("El nombre no puede estar vacío");
+@@ -24,75 +45,205 @@ public class Estudiante {
+     }
+ 
+     // Delegación
++    /**
++     * Inicia la cursada.
++     *
++     * @param codigo código de la materia en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar una cursada requerida
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia ya se inició
++     */
+     public void iniciarCursada(String codigo) {
+         historialAcademico.iniciarCursada(codigo);
+     }
+ 
++    /**
++     * Aprueba la cursada y deja pendiente el examen final.
++     *
++     * @param codigo código de la materia en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     */
+     public void regularizar(String codigo) {
+         historialAcademico.regularizar(codigo);
+     }
+ 
++    /**
++     * Registra un intento de final. Una nota de 4 o más aprueba la materia y puede confirmar
++     * promociones pendientes en cadena.
++     *
++     * @param codigo código de la materia en el plan
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha del examen
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar alguna correlativa
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está regularizada
++     * @throws IllegalArgumentException si la nota es inválida, el examen precede a la aprobación de
++     *         alguna correlativa o un final aprobado es anterior a un aplazo registrado
++     * @throws NullPointerException si la fecha es nula
++     */
+     public void registrarFinal(String codigo, double nota, LocalDate fecha) {
+         historialAcademico.registrarFinal(codigo, nota, fecha);
+     }
+ 
++    /**
++     * Devuelve la materia al estado sin iniciar para permitir otra cursada.
++     *
++     * @param codigo código de la materia en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     */
+     public void desaprobarCursada(String codigo) {
+         historialAcademico.desaprobarCursada(codigo);
+     }
+ 
++    /**
++     * Registra una promoción. Si faltan correlativas, queda pendiente. Cuando todas están aprobadas,
++     * la fecha efectiva es la más reciente entre la promoción y las aprobaciones requeridas. Puede
++     * confirmar otras promociones en cadena.
++     *
++     * @param codigo código de la materia en el plan
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha original de la promoción
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     * @throws IllegalArgumentException si la nota no es finita o queda fuera del intervalo de 0 a 10
++     * @throws NullPointerException si la fecha es nula
++     */
+     public void promocionar(String codigo, double nota, LocalDate fecha) {
+         historialAcademico.promocionar(codigo, nota, fecha);
+     }
+ 
++    /**
++     * Promedia las aprobaciones y cada intento de final desaprobado. Excluye las promociones
++     * pendientes.
++     *
++     * @return la media aritmética o cero si todavía no hay notas computables
++     */
+     public double getPromedioConAplazos() {
+         return historialAcademico.getPromedioConAplazos();
+     }
+ 
++    /**
++     * Promedia una nota por materia aprobada, ya sea por final o por promoción confirmada.
++     *
++     * @return la media aritmética o cero si no hay materias aprobadas
++     */
+     public double getPromedioSinAplazos() {
+         return historialAcademico.getPromedioSinAplazos();
+     }
+ 
++    /**
++     * Cuenta las materias regularizadas, incluso si falta aprobar alguna correlativa.
++     *
++     * @return la cantidad de finales pendientes, estén o no habilitados
++     * @see #getFinalesHabilitados()
++     */
+     public int getCantidadFinalesPendientes() {
+         return historialAcademico.getCantidadFinalesPendientes();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de materias cuya cursada puede iniciarse.
++     *
++     * @return la lista inmodificable de materias cuya cursada puede iniciarse
++     */
+     public List<Materia> getMateriasHabilitadas() {
+         return historialAcademico.getMateriasHabilitadas();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de materias regularizadas con todas las correlativas
++     * aprobadas.
++     *
++     * @return la lista inmodificable de materias regularizadas con todas las correlativas aprobadas
++     */
+     public List<Materia> getFinalesHabilitados() {
+         return historialAcademico.getFinalesHabilitados();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de materias con promoción aún sin confirmar.
++     *
++     * @return la lista inmodificable de materias con promoción aún sin confirmar
++     */
+     public List<Materia> getPromocionesPendientes() {
+         return historialAcademico.getPromocionesPendientes();
+     }
+ 
++    /**
++     * Devuelve el porcentaje de materias aprobadas sobre el total del plan, entre 0 y 100.
++     *
++     * @return el porcentaje de materias aprobadas sobre el total del plan, entre 0 y 100
++     */
+     public double getPorcentajeAvance() {
+         return historialAcademico.getPorcentajeAvance();
+     }
+ 
+     // Getters
++    /**
++     * Devuelve el nombre de pila.
++     *
++     * @return el nombre de pila
++     */
+     public String getNombre() {
+         return nombre;
+     }
+ 
++    /**
++     * Devuelve el apellido.
++     *
++     * @return el apellido
++     */
+     public String getApellido() {
+         return apellido;
+     }
+ 
++    /**
++     * Devuelve el legajo del estudiante.
++     *
++     * @return el legajo del estudiante
++     */
+     public String getLegajo() {
+         return legajo;
+     }
+ 
++    /**
++     * Devuelve el nombre y el apellido separados por un espacio.
++     *
++     * @return el nombre y el apellido separados por un espacio
++     */
+     public String getNombreCompleto() {
+         return getNombre() + " " + getApellido();
+     }
+ 
++    /**
++     * Devuelve el plan cerrado asociado al historial.
++     *
++     * @return el plan cerrado asociado al historial
++     */
+     public PlanEstudios getPlanEstudios() {
+         return historialAcademico.getPlanEstudios();
+     }
+ 
++    /**
++     * Compara la identidad por legajo.
++     *
++     * @param o objeto que se compara, posiblemente nulo
++     * @return {@code true} si el objeto es un estudiante con el mismo legajo
++     */
+     @Override
+     public boolean equals(Object o) {
+         if (this == o) return true;
+@@ -101,24 +252,55 @@ public class Estudiante {
+         return legajo.equals(estudiante.legajo);
+     }
+ 
++    /**
++     * Devuelve el valor hash del legajo usado en la comparación de igualdad.
++     *
++     * @return el valor hash del legajo usado en la comparación de igualdad
++     */
+     @Override
+     public int hashCode() {
+         return legajo.hashCode();
+     }
+ 
++    /**
++     * Devuelve el nombre completo seguido del legajo.
++     *
++     * @return el nombre completo seguido del legajo
++     */
+     @Override
+     public String toString() {
+         return getNombreCompleto() + " - Legajo: " + legajo;
+     }
+ 
++    /**
++     * Devuelve la cantidad de materias aprobadas por final o promoción confirmada.
++     *
++     * @return la cantidad de materias aprobadas por final o promoción confirmada
++     */
+     public int getCantidadMateriasAprobadas() {
+         return historialAcademico.getCantidadMateriasAprobadas();
+     }
+ 
++    /**
++     * Consulta si el estudiante puede iniciar la cursada.
++     *
++     * @param codigo código de la materia en el plan
++     * @return {@code true} si la materia está sin iniciar y las cursadas requeridas están aprobadas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     public boolean puedeCursar(String codigo) {
+         return historialAcademico.puedeCursar(codigo);
+     }
+ 
++    /**
++     * Consulta si el final está habilitado.
++     *
++     * @param codigo código de la materia en el plan
++     * @return {@code true} si la materia está regularizada y todas sus correlativas están aprobadas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     public boolean puedeRendirFinal(String codigo) {
+         return historialAcademico.puedeRendirFinal(codigo);
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/HistorialAcademico.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/HistorialAcademico.java
+index a1dc311..fdf3e5c 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/HistorialAcademico.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/HistorialAcademico.java
+@@ -10,10 +10,27 @@ import java.util.*;
+ import java.util.function.Consumer;
+ import java.util.stream.DoubleStream;
+ 
++/**
++ * Coordina el progreso de un estudiante en un plan cerrado. Cada materia tiene una {@link
++ * SituacionAcademica} independiente.
++ * <p>Para cursar alcanza con tener aprobadas las cursadas de las correlativas. Para rendir un
++ * final se exige la aprobación completa de cada una.</p>
++ * <p>Al registrar un final o una promoción, las confirmaciones en cadena se realizan en una
++ * copia de trabajo. Si la operación falla, se conservan las situaciones originales.</p>
++ */
+ public class HistorialAcademico implements Cloneable {
++    /** Plan cerrado que se comparte al clonar el historial. */
+     private final PlanEstudios planEstudios;
++    /** Progreso por materia. Se reemplaza al completar una operación atómica. */
+     private Map<Materia, SituacionAcademica> situaciones = new HashMap<>();
+ 
++    /**
++     * Inicializa una situación sin iniciar por cada materia.
++     *
++     * @param planEstudios plan cerrado que define las materias y sus correlativas
++     * @throws NullPointerException si el plan es nulo
++     * @throws IllegalStateException si el plan sigue abierto
++     */
+     public HistorialAcademico(PlanEstudios planEstudios) {
+         this.planEstudios = Objects.requireNonNull(planEstudios);
+         if (!planEstudios.estaCerrado())
+@@ -24,32 +41,76 @@ public class HistorialAcademico implements Cloneable {
+     }
+ 
+     // Getters
++    /**
++     * Devuelve el plan cerrado asociado al historial.
++     *
++     * @return el plan cerrado asociado al historial
++     */
+     public PlanEstudios getPlanEstudios() {
+         return planEstudios;
+     }
+ 
+     // Validación de correlatividades
++    /**
++     * Comprueba los requisitos de cursada.
++     *
++     * @param materia materia que se consulta
++     * @return {@code true} si todas las cursadas requeridas están aprobadas o no hay requisitos
++     */
+     private boolean tieneCorrelativasRegularizadas(Materia materia) {
+         return materia.getCorrelativas().stream()
+                 .allMatch(c -> situaciones.get(c).tieneCursadaAprobada());
+     }
+ 
++    /**
++     * Comprueba los requisitos de aprobación definitiva.
++     *
++     * @param materia materia que se consulta
++     * @return {@code true} si todas las correlativas están aprobadas o no hay requisitos
++     */
+     private boolean tieneCorrelativasAprobadas(Materia materia) {
+         return materia.getCorrelativas().stream()
+                 .allMatch(c -> situaciones.get(c).tieneMateriaAprobada());
+     }
+ 
++    /**
++     * Consulta si el estudiante puede iniciar la cursada.
++     *
++     * @param codigo código de la materia en el plan
++     * @return {@code true} si la materia está sin iniciar y las cursadas requeridas están aprobadas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     public boolean puedeCursar(String codigo) {
+         Materia materia = planEstudios.buscarMateria(codigo);
+         return situaciones.get(materia).permiteIniciarCursada() && tieneCorrelativasRegularizadas(materia);
+     }
+ 
++    /**
++     * Consulta si el final está habilitado.
++     *
++     * @param codigo código de la materia en el plan
++     * @return {@code true} si la materia está regularizada y todas sus correlativas están aprobadas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     public boolean puedeRendirFinal(String codigo) {
+         Materia materia = planEstudios.buscarMateria(codigo);
+         return situaciones.get(materia).permiteRendirFinal() && tieneCorrelativasAprobadas(materia);
+     }
+ 
+     // Operaciones académicas
++    /**
++     * Inicia la cursada.
++     *
++     * @param codigo código de la materia en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar una cursada requerida
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia ya se inició
++     */
+     public void iniciarCursada(String codigo) throws CorrelativasInsuficientesException, TransicionInvalidaException {
+         Materia materia = planEstudios.buscarMateria(codigo);
+         if (!tieneCorrelativasRegularizadas(materia))
+@@ -57,14 +118,47 @@ public class HistorialAcademico implements Cloneable {
+         situaciones.get(materia).iniciarCursada();
+     }
+ 
++    /**
++     * Devuelve la materia al estado sin iniciar para permitir otra cursada.
++     *
++     * @param codigo código de la materia en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     */
+     public void desaprobarCursada(String codigo) throws TransicionInvalidaException {
+         obtenerSituacion(codigo).desaprobarCursada();
+     }
+ 
++    /**
++     * Aprueba la cursada y deja pendiente el examen final.
++     *
++     * @param codigo código de la materia en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     */
+     public void regularizar(String codigo) throws TransicionInvalidaException {
+         obtenerSituacion(codigo).regularizar();
+     }
+ 
++    /**
++     * En la copia de trabajo, registra una promoción. Si faltan correlativas, queda pendiente.
++     * Cuando todas están aprobadas, la fecha efectiva es la más reciente entre la promoción y las
++     * aprobaciones requeridas. Puede confirmar otras promociones en cadena.
++     *
++     * @param codigo código de la materia en el plan
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha original de la promoción
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     * @throws IllegalArgumentException si la nota no es finita o queda fuera del intervalo de 0 a 10
++     * @throws NullPointerException si la fecha es nula
++     */
+     private void promocionarInterno(String codigo, double nota, LocalDate fecha) {
+         Materia materia = planEstudios.buscarMateria(codigo);
+         SituacionAcademica situacion = situaciones.get(materia);
+@@ -77,10 +171,42 @@ public class HistorialAcademico implements Cloneable {
+             confirmarPromocionesPendientes(materia);
+     }
+ 
++    /**
++     * Registra una promoción. Si faltan correlativas, queda pendiente. Cuando todas están aprobadas,
++     * la fecha efectiva es la más reciente entre la promoción y las aprobaciones requeridas. Puede
++     * confirmar otras promociones en cadena.
++     *
++     * @param codigo código de la materia en el plan
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha original de la promoción
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     * @throws IllegalArgumentException si la nota no es finita o queda fuera del intervalo de 0 a 10
++     * @throws NullPointerException si la fecha es nula
++     */
+     public void promocionar(String codigo, double nota, LocalDate fecha) {
+         ejecutarAtomicamente(copia -> copia.promocionarInterno(codigo, nota, fecha));
+     }
+ 
++    /**
++     * En la copia de trabajo, registra un intento de final. Una nota de 4 o más aprueba la materia y
++     * puede confirmar promociones pendientes en cadena.
++     *
++     * @param codigo código de la materia en el plan
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha del examen
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar alguna correlativa
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está regularizada
++     * @throws IllegalArgumentException si la nota es inválida, el examen precede a la aprobación de
++     *         alguna correlativa o un final aprobado es anterior a un aplazo registrado
++     * @throws NullPointerException si la fecha es nula
++     */
+     private void registrarFinalInterno(String codigo, double nota, LocalDate fecha) {
+         Materia materia = planEstudios.buscarMateria(codigo);
+         LocalDate ultimaFecha = getUltimaFechaAprobacionCorrelativas(materia).orElse(fecha);
+@@ -92,10 +218,33 @@ public class HistorialAcademico implements Cloneable {
+             confirmarPromocionesPendientes(materia);
+     }
+ 
++    /**
++     * Registra un intento de final. Una nota de 4 o más aprueba la materia y puede confirmar
++     * promociones pendientes en cadena.
++     *
++     * @param codigo código de la materia en el plan
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha del examen
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar alguna correlativa
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está regularizada
++     * @throws IllegalArgumentException si la nota es inválida, el examen precede a la aprobación de
++     *         alguna correlativa o un final aprobado es anterior a un aplazo registrado
++     * @throws NullPointerException si la fecha es nula
++     */
+     public void registrarFinal(String codigo, double nota, LocalDate fecha) {
+         ejecutarAtomicamente(copia -> copia.registrarFinalInterno(codigo, nota, fecha));
+     }
+ 
++    /**
++     * Confirma las promociones que dependían de la materia recién aprobada y propaga cada nueva
++     * aprobación a sus dependientes.
++     *
++     * @param aprobada materia cuya aprobación desencadena el recorrido
++     */
+     private void confirmarPromocionesPendientes(Materia aprobada) {
+         for (Materia materia : situaciones.keySet()) {
+             SituacionAcademica situacion = situaciones.get(materia);
+@@ -110,6 +259,14 @@ public class HistorialAcademico implements Cloneable {
+         }
+     }
+ 
++    /**
++     * Determina cuándo se completaron los requisitos de aprobación.
++     *
++     * @param materia materia que se consulta
++     * @return la fecha efectiva más reciente o un opcional vacío si no hay correlativas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar alguna correlativa
++     */
+     private Optional<LocalDate> getUltimaFechaAprobacionCorrelativas(Materia materia) {
+         LocalDate ultimaFecha = null;
+         for (Materia correlativa : materia.getCorrelativas()) {
+@@ -122,6 +279,16 @@ public class HistorialAcademico implements Cloneable {
+         return Optional.ofNullable(ultimaFecha);
+     }
+ 
++    /**
++     * Calcula el primer día en que pueden coexistir la promoción y todas las aprobaciones
++     * requeridas.
++     *
++     * @param materia materia que se consulta
++     * @param fechaPromocion fecha original de promoción
++     * @return la fecha más tardía entre la promoción y las aprobaciones de sus correlativas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativasInsuficientesException si
++     *         falta aprobar alguna correlativa
++     */
+     private LocalDate calcularFechaConfirmacion(Materia materia, LocalDate fechaPromocion) {
+         LocalDate ultimaFecha = getUltimaFechaAprobacionCorrelativas(materia).orElse(fechaPromocion);
+         if (ultimaFecha.isAfter(fechaPromocion))
+@@ -129,17 +296,36 @@ public class HistorialAcademico implements Cloneable {
+         return fechaPromocion;
+     }
+ 
++    /**
++     * Consulta la aprobación efectiva de una materia.
++     *
++     * @param codigo código de la materia en el plan
++     * @return la fecha del final aprobado o de confirmación de la promoción, o un opcional vacío si
++     *         la materia aún no está aprobada
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     public Optional<LocalDate> getFechaAprobacion(String codigo) {
+         return obtenerSituacion(codigo).getFechaAprobacion();
+     }
+ 
+     // Consultas
++    /**
++     * Devuelve la lista inmodificable de materias cuya cursada puede iniciarse.
++     *
++     * @return la lista inmodificable de materias cuya cursada puede iniciarse
++     */
+     public List<Materia> getMateriasHabilitadas() {
+         return situaciones.keySet().stream()
+                 .filter(materia -> puedeCursar(materia.getCodigo()))
+                 .toList();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de materias aprobadas por final o promoción confirmada.
++     *
++     * @return la lista inmodificable de materias aprobadas por final o promoción confirmada
++     */
+     public List<Materia> getMateriasAprobadas() {
+         return situaciones.entrySet().stream()
+                 .filter(entrada -> entrada.getValue().tieneMateriaAprobada())
+@@ -147,18 +333,35 @@ public class HistorialAcademico implements Cloneable {
+                 .toList();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de materias regularizadas con todas las correlativas
++     * aprobadas.
++     *
++     * @return la lista inmodificable de materias regularizadas con todas las correlativas aprobadas
++     */
+     public List<Materia> getFinalesHabilitados() {
+         return situaciones.keySet().stream()
+                 .filter(materia -> puedeRendirFinal(materia.getCodigo()))
+                 .toList();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de materias con promoción aún sin confirmar.
++     *
++     * @return la lista inmodificable de materias con promoción aún sin confirmar
++     */
+     public List<Materia> getPromocionesPendientes() {
+         return situaciones.keySet().stream()
+                 .filter(materia -> situaciones.get(materia).tienePromocionPendiente())
+                 .toList();
+     }
+ 
++    /**
++     * Devuelve la lista inmodificable de todos los intentos de final, del más antiguo al más
++     * reciente.
++     *
++     * @return la lista inmodificable de todos los intentos de final, del más antiguo al más reciente
++     */
+     public List<RegistroFinal> getFinalesRendidos() {
+         return situaciones.values().stream()
+                 .flatMap(situacion -> situacion.getFinales().stream())
+@@ -167,22 +370,44 @@ public class HistorialAcademico implements Cloneable {
+     }
+ 
+     // Estadísticas
++    /**
++     * Devuelve la cantidad de materias aprobadas por final o promoción confirmada.
++     *
++     * @return la cantidad de materias aprobadas por final o promoción confirmada
++     */
+     public int getCantidadMateriasAprobadas() {
+         return (int) situaciones.values().stream()
+                 .filter(SituacionAcademica::tieneMateriaAprobada)
+                 .count();
+     }
+ 
++    /**
++     * Cuenta las materias regularizadas, incluso si falta aprobar alguna correlativa.
++     *
++     * @return la cantidad de finales pendientes, estén o no habilitados
++     * @see #getFinalesHabilitados()
++     */
+     public int getCantidadFinalesPendientes() {
+         return (int) situaciones.values().stream()
+                 .filter(SituacionAcademica::permiteRendirFinal)
+                 .count();
+     }
+ 
++    /**
++     * Devuelve el porcentaje de materias aprobadas sobre el total del plan, entre 0 y 100.
++     *
++     * @return el porcentaje de materias aprobadas sobre el total del plan, entre 0 y 100
++     */
+     public double getPorcentajeAvance() {
+         return 100.0 * getCantidadMateriasAprobadas() / situaciones.size();
+     }
+ 
++    /**
++     * Calcula la media sin contar dos veces los finales aprobados.
++     *
++     * @param incluirAplazos indica si cada final desaprobado aporta una nota adicional
++     * @return el promedio o cero cuando no hay notas computables
++     */
+     private double calcularPromedio(boolean incluirAplazos) {
+         DoubleStream aprobadas = situaciones.values().stream()
+                 .map(SituacionAcademica::getEvaluacionAprobada)
+@@ -202,14 +427,30 @@ public class HistorialAcademico implements Cloneable {
+                 .orElse(0.0);
+     }
+ 
++    /**
++     * Promedia las aprobaciones y cada intento de final desaprobado. Excluye las promociones
++     * pendientes.
++     *
++     * @return la media aritmética o cero si todavía no hay notas computables
++     */
+     public double getPromedioConAplazos() {
+         return calcularPromedio(true);
+     }
+ 
++    /**
++     * Promedia una nota por materia aprobada, ya sea por final o por promoción confirmada.
++     *
++     * @return la media aritmética o cero si no hay materias aprobadas
++     */
+     public double getPromedioSinAplazos() {
+         return calcularPromedio(false);
+     }
+ 
++    /**
++     * Devuelve la cantidad de finales desaprobados de todas las materias.
++     *
++     * @return la cantidad de finales desaprobados de todas las materias
++     */
+     public int getCantidadTotalAplazos() {
+         return situaciones.values().stream()
+                 .mapToInt(SituacionAcademica::getCantidadAplazos)
+@@ -217,10 +458,23 @@ public class HistorialAcademico implements Cloneable {
+     }
+ 
+     // Auxiliar
++    /**
++     * Localiza el progreso de una materia del plan.
++     *
++     * @param codigo código de la materia en el plan
++     * @return la situación del estudiante en esa materia
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     private SituacionAcademica obtenerSituacion(String codigo) {
+         return situaciones.get(planEstudios.buscarMateria(codigo));
+     }
+ 
++    /**
++     * Copia el historial conservando el plan cerrado y sus materias.
++     *
++     * @return un historial con mapa y situaciones independientes
++     */
+     @Override
+     public HistorialAcademico clone() {
+         try {
+@@ -235,6 +489,12 @@ public class HistorialAcademico implements Cloneable {
+         }
+     }
+ 
++    /**
++     * Ejecuta la operación en una copia y reemplaza las situaciones solo si termina sin excepciones.
++     * Esta estrategia no sincroniza accesos concurrentes.
++     *
++     * @param operacion acción que modifica exclusivamente la copia de trabajo
++     */
+     private void ejecutarAtomicamente(Consumer<HistorialAcademico> operacion) {
+         HistorialAcademico copia = this.clone();
+         operacion.accept(copia);
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Materia.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Materia.java
+index f125a04..e2cce1f 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Materia.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/Materia.java
+@@ -6,14 +6,37 @@ import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaExcep
+ import java.util.HashSet;
+ import java.util.Set;
+ 
++/**
++ * Describe una materia del plan. Dos materias con el mismo código son iguales aunque difieran
++ * sus demás datos.
++ * <p>Las correlativas dependen del plan. El progreso de cada estudiante se registra por separado
++ * en {@link SituacionAcademica}.</p>
++ */
+ public class Materia implements Cloneable {
++    /** Identificador de la materia dentro de un plan. */
+     private final String codigo;
++    /** Nombre de la asignatura. */
+     private final String nombre;
++    /** Año sugerido de cursada. */
+     private final int anio;
++    /** Cuatrimestre sugerido, 1 o 2. */
+     private final int cuatrimestre;
++    /** Carga horaria semanal. */
+     private final int horasSemanales;
++    /** Requisitos directos que se bloquean al cerrar el plan. */
+     private Set<Materia> correlativas = new HashSet<>();
+ 
++    /**
++     * Crea una materia sin correlativas.
++     *
++     * @param codigo identificador único dentro del plan
++     * @param nombre denominación de la materia
++     * @param anio año de cursada sugerido, a partir de 1
++     * @param cuatrimestre primer o segundo cuatrimestre (1 o 2)
++     * @param horasSemanales carga horaria semanal positiva
++     * @throws IllegalArgumentException si el código o el nombre son nulos o están en blanco, si el
++     *         año o las horas no son positivos o si el cuatrimestre es distinto de 1 y 2
++     */
+     public Materia(String codigo, String nombre, int anio, int cuatrimestre, int horasSemanales) {
+         if (codigo == null || codigo.isBlank())
+             throw new IllegalArgumentException("El código de la materia no puede estar vacío");
+@@ -37,6 +60,12 @@ public class Materia implements Cloneable {
+         this.horasSemanales = horasSemanales;
+     }
+ 
++    /**
++     * Compara la identidad por código.
++     *
++     * @param o objeto que se compara, posiblemente nulo
++     * @return {@code true} si el objeto es una materia con el mismo código
++     */
+     @Override
+     public boolean equals(Object o) {
+         if (this == o) return true;
+@@ -45,11 +74,27 @@ public class Materia implements Cloneable {
+         return codigo.equals(m.getCodigo());
+     }
+ 
++    /**
++     * Devuelve el valor hash del código usado en la comparación de igualdad.
++     *
++     * @return el valor hash del código usado en la comparación de igualdad
++     */
+     @Override
+     public int hashCode() {
+         return codigo.hashCode();
+     }
+ 
++    /**
++     * Agrega un requisito directo mientras las correlativas estén abiertas.
++     *
++     * @param materia requisito que se incorpora
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularException si la
++     *         relación produce un ciclo directo o indirecto
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException si la
++     *         correlativa ya figura como requisito directo
++     * @throws NullPointerException si la materia es nula
++     * @throws UnsupportedOperationException si se intenta modificar el conjunto bloqueado
++     */
+     void agregarCorrelativa(Materia materia) throws CorrelativaDuplicadaException, CorrelativaCircularException {
+         if (correlativas.contains(materia)) {
+             throw new CorrelativaDuplicadaException("La materia ya contiene esta correlativa");
+@@ -60,6 +105,12 @@ public class Materia implements Cloneable {
+         correlativas.add(materia);
+     }
+ 
++    /**
++     * Recorre los requisitos para detectar si un nuevo vínculo cerraría un ciclo.
++     *
++     * @param materia materia que se consulta
++     * @return {@code true} si los códigos coinciden o existe un camino hasta la materia
++     */
+     private boolean dependeDe(Materia materia) {
+         if (this.equals(materia)) return true;
+         for (Materia correlativa : correlativas) {
+@@ -68,6 +119,12 @@ public class Materia implements Cloneable {
+         return false;
+     }
+ 
++    /**
++     * Copia los datos descriptivos para reutilizar la materia en otro plan.
++     *
++     * @return otra instancia con el mismo código y un conjunto vacío de correlativas modificable
++     *         durante la configuración
++     */
+     @Override
+     public Materia clone() {
+         try {
+@@ -79,31 +136,64 @@ public class Materia implements Cloneable {
+         }
+     }
+ 
++    /**
++     * Fija el conjunto de requisitos directos al cerrar el plan.
++     */
+     void bloquearCorrelativas() {
+         correlativas = Set.copyOf(correlativas);
+     }
+ 
+     // Getters
++    /**
++     * Devuelve el código que identifica la materia.
++     *
++     * @return el código que identifica la materia
++     */
+     public String getCodigo() {
+         return codigo;
+     }
+ 
++    /**
++     * Devuelve una copia inmodificable de las correlativas directas.
++     *
++     * @return una copia inmodificable de las correlativas directas
++     */
+     public Set<Materia> getCorrelativas() {
+         return Set.copyOf(correlativas);
+     }
+ 
++    /**
++     * Devuelve el nombre de la materia.
++     *
++     * @return el nombre de la materia
++     */
+     public String getNombre() {
+         return nombre;
+     }
+ 
++    /**
++     * Devuelve el año sugerido en el plan.
++     *
++     * @return el año sugerido en el plan
++     */
+     public int getAnio() {
+         return anio;
+     }
+ 
++    /**
++     * Devuelve el cuatrimestre sugerido (1 o 2).
++     *
++     * @return el cuatrimestre sugerido (1 o 2)
++     */
+     public int getCuatrimestre() {
+         return cuatrimestre;
+     }
+ 
++    /**
++     * Devuelve la cantidad de horas semanales de cursada.
++     *
++     * @return la cantidad de horas semanales de cursada
++     */
+     public int getHorasSemanales() {
+         return horasSemanales;
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/PlanEstudios.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/PlanEstudios.java
+index a733d8c..fb3bf9a 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/PlanEstudios.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/PlanEstudios.java
+@@ -7,17 +7,41 @@ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+ 
++/**
++ * Agrupa materias por código y establece sus requisitos de cursada.
++ * <p>Primero se agregan las materias, luego las correlativas y finalmente se llama a {@link
++ * #cerrarPlan()}. Un plan cerrado puede compartirse entre varios historiales.</p>
++ */
+ public class PlanEstudios {
++    /** Nombre del plan. */
+     private final String nombre;
++    /** Copias de las materias indexadas por código. */
+     private final Map<String, Materia> materias = new HashMap<>(); // Código - Materia
++    /** Indica si terminó la edición del plan. */
+     private boolean cerrado = false;
+ 
++    /**
++     * Crea un plan vacío y abierto.
++     *
++     * @param nombre denominación del plan
++     * @throws IllegalArgumentException si el nombre es nulo o está en blanco
++     */
+     public PlanEstudios(String nombre) {
+         if (nombre == null || nombre.isBlank())
+             throw new IllegalArgumentException("El nombre del plan no puede estar vacío");
+         this.nombre = nombre;
+     }
+ 
++    /**
++     * Incorpora una copia sin correlativas mediante {@link Materia#clone()}.
++     *
++     * @param materia materia de origen
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.PlanCerradoException si el plan ya se
++     *         cerró
++     * @throws NullPointerException si la materia es nula
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaDuplicadaException si el código
++     *         ya existe en el plan
++     */
+     public void agregarMateria(Materia materia) {
+         verificarModificable();
+         Objects.requireNonNull(materia, "La materia no puede ser nula");
+@@ -27,6 +51,14 @@ public class PlanEstudios {
+         materias.put(codigo, materia.clone());
+     }
+ 
++    /**
++     * Busca por código exacto.
++     *
++     * @param codigo código de la materia en el plan
++     * @return la instancia que pertenece al plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si el
++     *         código no pertenece al plan
++     */
+     public Materia buscarMateria(String codigo) {
+         Materia materia = materias.get(codigo);
+         if (materia == null)
+@@ -34,6 +66,21 @@ public class PlanEstudios {
+         return materia;
+     }
+ 
++    /**
++     * Establece un requisito directo. Por ejemplo, {@code agregarCorrelativa("B", "A")} indica que B
++     * requiere A.
++     *
++     * @param codigoMateria código de la materia que exige el requisito
++     * @param codigoCorrelativa código de la materia requerida
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.PlanCerradoException si el plan ya se
++     *         cerró
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException si falta
++     *         alguno de los códigos en el plan
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException si la
++     *         correlativa ya figura como requisito directo
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularException si la
++     *         relación produce un ciclo directo o indirecto
++     */
+     public void agregarCorrelativa(String codigoMateria, String codigoCorrelativa) {
+         verificarModificable();
+         Materia materia = buscarMateria(codigoMateria);
+@@ -41,6 +88,11 @@ public class PlanEstudios {
+         materia.agregarCorrelativa(correlativa);
+     }
+ 
++    /**
++     * Bloquea las correlativas e impide agregar más materias o requisitos.
++     *
++     * @throws IllegalStateException si el plan está vacío
++     */
+     public void cerrarPlan() {
+         if (materias.isEmpty())
+             throw new IllegalStateException("No se puede cerrar un plan sin materias");
+@@ -49,24 +101,50 @@ public class PlanEstudios {
+         cerrado = true;
+     }
+ 
++    /**
++     * Indica si el plan está cerrado.
++     *
++     * @return {@code true} si el plan está cerrado
++     */
+     public boolean estaCerrado() {
+         return cerrado;
+     }
+ 
++    /**
++     * Comprueba que todavía se pueda editar el plan.
++     *
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.PlanCerradoException si el plan ya se
++     *         cerró
++     */
+     private void verificarModificable() {
+         if (cerrado)
+             throw new PlanCerradoException("El plan de estudios está cerrado");
+     }
+ 
+     // Getters
++    /**
++     * Devuelve una lista inmodificable de las materias del plan, sin orden garantizado.
++     *
++     * @return una lista inmodificable de las materias del plan, sin orden garantizado
++     */
+     public List<Materia> getMaterias() {
+         return List.copyOf(materias.values());
+     }
+ 
++    /**
++     * Devuelve la cantidad de materias del plan.
++     *
++     * @return la cantidad de materias del plan
++     */
+     public int getCantidadMaterias() {
+         return materias.size();
+     }
+ 
++    /**
++     * Devuelve el nombre del plan.
++     *
++     * @return el nombre del plan
++     */
+     public String getNombre() {
+         return nombre;
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/SituacionAcademica.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/SituacionAcademica.java
+index 8c54c8d..4773a4a 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/SituacionAcademica.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/SituacionAcademica.java
+@@ -12,24 +12,63 @@ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.Optional;
+ 
++/**
++ * Registra la cursada, los intentos de final y la promoción de una materia para un estudiante.
++ * Comienza sin iniciar y sin evaluaciones.
++ * <p>El estado determina las transiciones válidas. {@link HistorialAcademico} comprueba las
++ * correlativas y calcula las fechas de confirmación.</p>
++ */
+ public class SituacionAcademica implements  Cloneable {
++    /** Estado que determina las transiciones válidas. */
+     private EstadoMateria estado = new SinIniciar();
++    /** Intentos de final en orden de carga. */
+     private List<RegistroFinal> finales = new ArrayList<>();
++    /** Promoción registrada o {@code null} si todavía no se obtuvo. */
+     private RegistroPromocion promocion;
+ 
+     // Transiciones
++    /**
++     * Inicia la cursada.
++     *
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia ya se inició
++     */
+     public void iniciarCursada() throws TransicionInvalidaException {
+         estado = estado.iniciarCursada();
+     }
+ 
++    /**
++     * Devuelve la materia al estado sin iniciar para permitir otra cursada.
++     *
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     */
+     public void desaprobarCursada() throws TransicionInvalidaException {
+         estado = estado.desaprobarCursada();
+     }
+ 
++    /**
++     * Aprueba la cursada y deja pendiente el examen final.
++     *
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     */
+     public void regularizar() throws TransicionInvalidaException {
+         estado = estado.regularizar();
+     }
+ 
++    /**
++     * Registra una promoción y la confirma si se conoce la fecha efectiva.
++     *
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha original de la promoción
++     * @param fechaConfirmacion fecha efectiva o un opcional vacío si faltan correlativas
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está en curso
++     * @throws IllegalArgumentException si la nota es inválida o la confirmación precede a la
++     *         promoción
++     * @throws NullPointerException si la fecha o el contenedor de confirmación son nulos
++     */
+     public void promocionar(double nota, LocalDate fecha, Optional<LocalDate> fechaConfirmacion) {
+         RegistroPromocion registro = new RegistroPromocion(nota, fecha);
+         EstadoMateria nuevoEstado = estado.promocionar(fechaConfirmacion.isPresent());
+@@ -39,6 +78,18 @@ public class SituacionAcademica implements  Cloneable {
+         estado = nuevoEstado;
+     }
+ 
++    /**
++     * Agrega un intento. Los aplazos mantienen la regularidad y pueden cargarse fuera de orden. Una
++     * nota de 4 o más cierra la materia.
++     *
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha del examen
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si la
++     *         materia no está regularizada
++     * @throws IllegalArgumentException si la nota es inválida o la aprobación es anterior a un
++     *         intento registrado
++     * @throws NullPointerException si la fecha es nula
++     */
+     public void registrarFinal(double nota, LocalDate fecha) {
+         RegistroFinal registro = new RegistroFinal(nota, fecha);
+         EstadoMateria nuevoEstado;
+@@ -52,6 +103,15 @@ public class SituacionAcademica implements  Cloneable {
+         estado = nuevoEstado;
+     }
+ 
++    /**
++     * Aprueba una promoción pendiente sin cambiar la fecha original.
++     *
++     * @param fecha fecha efectiva calculada por el historial
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si no hay
++     *         una promoción pendiente
++     * @throws IllegalArgumentException si la confirmación es anterior a la promoción
++     * @throws NullPointerException si la fecha es nula
++     */
+     public void confirmarPromocion(LocalDate fecha) throws TransicionInvalidaException {
+         EstadoMateria nuevoEstado = estado.confirmarPromocion();
+         promocion.confirmar(fecha);
+@@ -59,35 +119,75 @@ public class SituacionAcademica implements  Cloneable {
+     }
+ 
+     // Consultas académicas
++    /**
++     * Indica si la cursada está aprobada, incluso cuando la promoción está pendiente.
++     *
++     * @return {@code true} si la cursada está aprobada, incluso cuando la promoción está pendiente
++     */
+     public boolean tieneCursadaAprobada() {
+         return estado.tieneCursadaAprobada();
+     }
+ 
++    /**
++     * Indica si la materia se aprobó por final o promoción confirmada.
++     *
++     * @return {@code true} si la materia se aprobó por final o promoción confirmada
++     */
+     public boolean tieneMateriaAprobada() {
+         return estado.tieneMateriaAprobada();
+     }
+ 
++    /**
++     * Indica si la promoción todavía espera confirmación.
++     *
++     * @return {@code true} si la promoción todavía espera confirmación
++     */
+     public boolean tienePromocionPendiente() {
+         return promocion != null && !promocion.estaAprobada();
+     }
+ 
++    /**
++     * Indica si la aprobación se obtuvo por promoción confirmada.
++     *
++     * @return {@code true} si la aprobación se obtuvo por promoción confirmada
++     */
+     public boolean estaPromocionada() {
+         return promocion != null && promocion.estaAprobada();
+     }
+ 
++    /**
++     * Indica si el estado permite iniciar la cursada sin evaluar correlativas.
++     *
++     * @return {@code true} si el estado permite iniciar la cursada sin evaluar correlativas
++     */
+     public boolean permiteIniciarCursada() {
+         return estado.permiteIniciarCursada();
+     }
+ 
++    /**
++     * Indica si el estado permite rendir final sin evaluar correlativas.
++     *
++     * @return {@code true} si el estado permite rendir final sin evaluar correlativas
++     */
+     public boolean permiteRendirFinal() {
+         return estado.permiteRendirFinal();
+     }
+ 
+     // Consultas Estadísticas
++    /**
++     * Devuelve el número de intentos de final, incluidos los aplazos.
++     *
++     * @return el número de intentos de final, incluidos los aplazos
++     */
+     public int getCantidadFinalesRendidos() {
+         return finales.size();
+     }
+ 
++    /**
++     * Devuelve la cantidad de finales con nota inferior a 4.
++     *
++     * @return la cantidad de finales con nota inferior a 4
++     */
+     public int getCantidadAplazos() {
+         int cantidad = 0;
+         for (RegistroFinal registro : finales) {
+@@ -97,10 +197,22 @@ public class SituacionAcademica implements  Cloneable {
+         return cantidad;
+     }
+ 
++    /**
++     * Devuelve una copia inmodificable de los finales en orden de carga.
++     *
++     * @return una copia inmodificable de los finales en orden de carga
++     */
+     public List<RegistroFinal> getFinales() {
+         return List.copyOf(finales);
+     }
+ 
++    /**
++     * Devuelve la promoción confirmada o el final aprobado, o un opcional vacío si la materia sigue
++     * pendiente.
++     *
++     * @return la promoción confirmada o el final aprobado, o un opcional vacío si la materia sigue
++     *         pendiente
++     */
+     public Optional<RegistroEvaluacion> getEvaluacionAprobada() {
+         if (estaPromocionada())
+             return Optional.of(promocion);
+@@ -110,6 +222,13 @@ public class SituacionAcademica implements  Cloneable {
+     }
+ 
+     // Implementación con flatMap
++    /**
++     * Devuelve la fecha del final aprobado o de confirmación de la promoción, o un opcional vacío si
++     * la materia aún no está aprobada.
++     *
++     * @return la fecha del final aprobado o de confirmación de la promoción, o un opcional vacío si
++     *         la materia aún no está aprobada
++     */
+     public Optional<LocalDate> getFechaAprobacion() {
+         return getEvaluacionAprobada().flatMap(RegistroEvaluacion::getFechaAprobacion);
+     }
+@@ -123,12 +242,25 @@ public class SituacionAcademica implements  Cloneable {
+     }
+      */
+ 
++    /**
++     * Devuelve la fecha original de promoción, incluso si está pendiente, o un opcional vacío si no
++     * hubo promoción.
++     *
++     * @return la fecha original de promoción, incluso si está pendiente, o un opcional vacío si no
++     *         hubo promoción
++     */
+     public Optional<LocalDate> getFechaPromocion() {
+         if (promocion == null)
+             return Optional.empty();
+         return Optional.of(promocion.getFecha());
+     }
+ 
++    /**
++     * Verifica la cronología de un final aprobado.
++     *
++     * @param fecha día de la aprobación propuesta
++     * @throws IllegalArgumentException si algún intento registrado es posterior
++     */
+     private void validarFechaAprobacion(LocalDate fecha) {
+         for (RegistroFinal registro : finales) {
+             if (registro.getFecha().isAfter(fecha))
+@@ -136,6 +268,12 @@ public class SituacionAcademica implements  Cloneable {
+         }
+     }
+ 
++    /**
++     * Copia el progreso y conserva las referencias al estado sin datos mutables y a los finales
++     * inmutables.
++     *
++     * @return una situación con su propia lista de finales y una copia de la promoción si existe
++     */
+     @Override
+     public SituacionAcademica clone() {
+         try {
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Aprobada.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Aprobada.java
+index ef17ef0..d94e0f0 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Aprobada.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Aprobada.java
+@@ -2,13 +2,22 @@ package io.github.sebafloresaced.uniplanner.modelo.estados;
+ 
+ import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+ 
++/**
++ * Estado final de una materia aprobada por examen o promoción. Rechaza nuevas transiciones.
++ */
+ public class Aprobada implements EstadoMateria {
+ 
+     // Consultas
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneCursadaAprobada() {
+         return true;
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneMateriaAprobada() {
+         return true;
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EnCurso.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EnCurso.java
+index b09e203..ab5a046 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EnCurso.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EnCurso.java
+@@ -2,27 +2,45 @@ package io.github.sebafloresaced.uniplanner.modelo.estados;
+ 
+ import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+ 
++/**
++ * Cursada activa. Puede terminar por desaprobación, regularización o promoción.
++ */
+ public class EnCurso implements EstadoMateria {
+ 
+     // Consultas
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneCursadaAprobada() {
+         return false;
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneMateriaAprobada() {
+         return false;
+     }
+ 
+     // Transiciones
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria desaprobarCursada() throws TransicionInvalidaException {
+         return new SinIniciar();
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria regularizar() throws TransicionInvalidaException {
+         return new Regularizada();
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria promocionar(boolean correlativasAprobadas) throws TransicionInvalidaException {
+         if (correlativasAprobadas) {
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EstadoMateria.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EstadoMateria.java
+index 5f7a9e6..0cfc5ba 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EstadoMateria.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/EstadoMateria.java
+@@ -2,45 +2,121 @@ package io.github.sebafloresaced.uniplanner.modelo.estados;
+ 
+ import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+ 
++/**
++ * Define las consultas y transiciones del patrón State. Cada transición válida devuelve el
++ * estado que debe adoptar la situación académica. Por defecto, las transiciones se rechazan y
++ * los permisos son falsos.
++ */
+ public interface EstadoMateria {
+ 
+     // Consultas
++    /**
++     * Indica si la cursada está aprobada, incluso cuando la promoción está pendiente.
++     *
++     * @return {@code true} si la cursada está aprobada, incluso cuando la promoción está pendiente
++     */
+     public boolean tieneCursadaAprobada();
++    /**
++     * Indica si la materia se aprobó por final o promoción confirmada.
++     *
++     * @return {@code true} si la materia se aprobó por final o promoción confirmada
++     */
+     public boolean tieneMateriaAprobada();
+ 
++    /**
++     * Indica si el estado permite iniciar la cursada sin evaluar correlativas.
++     *
++     * @return {@code true} si el estado permite iniciar la cursada sin evaluar correlativas
++     */
+     default boolean permiteIniciarCursada() {
+         return false;
+     }
+ 
++    /**
++     * Indica si el estado permite rendir final sin evaluar correlativas.
++     *
++     * @return {@code true} si el estado permite rendir final sin evaluar correlativas
++     */
+     default boolean permiteRendirFinal() {
+         return false;
+     }
+ 
+     // Transiciones
++    /**
++     * Inicia un nuevo intento de cursada.
++     *
++     * @return {@link EnCurso}
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link SinIniciar}
++     */
+     default  EstadoMateria iniciarCursada() {
+         throw new TransicionInvalidaException("");
+     }
+ 
++    /**
++     * Termina la cursada sin regularizar.
++     *
++     * @return {@link SinIniciar}
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link EnCurso}
++     */
+     default  EstadoMateria desaprobarCursada() {
+         throw new TransicionInvalidaException("");
+     }
+ 
++    /**
++     * Deja la materia en condiciones de adeudar el final.
++     *
++     * @return {@link Regularizada}
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link EnCurso}
++     */
+     default  EstadoMateria regularizar() {
+         throw new TransicionInvalidaException("");
+     }
+ 
++    /**
++     * Determina si se puede confirmar la promoción.
++     *
++     * @param correlativasAprobadas indica si todas las correlativas están aprobadas
++     * @return {@link Aprobada} si se cumplen los requisitos o {@link PromocionPendiente} en caso
++     *         contrario
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link EnCurso}
++     */
+     default  EstadoMateria promocionar(boolean correlativasAprobadas) {
+         throw new TransicionInvalidaException("");
+     }
+ 
++    /**
++     * Da por aprobada la materia mediante un examen final.
++     *
++     * @return {@link Aprobada}
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link Regularizada}
++     */
+     default  EstadoMateria aprobarFinal() {
+         throw new TransicionInvalidaException("");
+     }
+ 
++    /**
++     * Conserva la regularidad tras un aplazo.
++     *
++     * @return el mismo estado {@link Regularizada}
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link Regularizada}
++     */
+     default  EstadoMateria desaprobarFinal() {
+         throw new TransicionInvalidaException("");
+     }
+ 
++    /**
++     * Hace efectiva la promoción pendiente.
++     *
++     * @return {@link Aprobada}
++     * @throws io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException si el
++     *         estado actual es distinto de {@link PromocionPendiente}
++     */
+     default  EstadoMateria confirmarPromocion() {
+         throw new TransicionInvalidaException("");
+     }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/PromocionPendiente.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/PromocionPendiente.java
+index bc773b0..452d83e 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/PromocionPendiente.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/PromocionPendiente.java
+@@ -2,19 +2,32 @@ package io.github.sebafloresaced.uniplanner.modelo.estados;
+ 
+ import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+ 
++/**
++ * Cursada aprobada con promoción pendiente de confirmación. Permite satisfacer requisitos de
++ * cursada, pero aún no acredita la materia.
++ */
+ public class PromocionPendiente implements EstadoMateria {
+ 
+     // Consultas
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneCursadaAprobada() {
+         return true;
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneMateriaAprobada() {
+         return false;
+     }
+ 
+     // Transiciones
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria confirmarPromocion() throws TransicionInvalidaException {
+         return new Aprobada();
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Regularizada.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Regularizada.java
+index fe4139f..8b5c262 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Regularizada.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/Regularizada.java
+@@ -2,28 +2,46 @@ package io.github.sebafloresaced.uniplanner.modelo.estados;
+ 
+ import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+ 
++/**
++ * Cursada aprobada con examen final pendiente. Un aplazo conserva la regularidad.
++ */
+ public class Regularizada implements  EstadoMateria {
+ 
+     // Consultas
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneCursadaAprobada() {
+         return true;
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneMateriaAprobada() {
+         return false;
+     }
+ 
+     // Transiciones
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria aprobarFinal() throws TransicionInvalidaException {
+         return new Aprobada();
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria desaprobarFinal() throws TransicionInvalidaException {
+         return this;
+     }
+ 
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean permiteRendirFinal() {
+         return true;
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/SinIniciar.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/SinIniciar.java
+index 033dfb2..4927e2a 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/SinIniciar.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/SinIniciar.java
+@@ -2,24 +2,39 @@ package io.github.sebafloresaced.uniplanner.modelo.estados;
+ 
+ import io.github.sebafloresaced.uniplanner.excepciones.TransicionInvalidaException;
+ 
++/**
++ * Estado inicial o posterior a una cursada desaprobada. Permite iniciar la cursada.
++ */
+ public class SinIniciar implements EstadoMateria {
+ 
+     // Consultas
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneCursadaAprobada() {
+         return false;
+     }
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean tieneMateriaAprobada() {
+         return false;
+     }
+ 
+     // Transiciones
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public EstadoMateria iniciarCursada() throws TransicionInvalidaException {
+         return new EnCurso();
+     }
+ 
++    /**
++     * {@inheritDoc}
++     */
+     @Override
+     public boolean permiteIniciarCursada() {
+         return true;
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/package-info.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/package-info.java
+new file mode 100644
+index 0000000..8b90a37
+--- /dev/null
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/estados/package-info.java
+@@ -0,0 +1,5 @@
++/**
++ * Estados de una cursada y transiciones permitidas. La regularización y la promoción pendiente
++ * acreditan la cursada. Solo la aprobación definitiva acredita la materia.
++ */
++package io.github.sebafloresaced.uniplanner.modelo.estados;
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/package-info.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/package-info.java
+new file mode 100644
+index 0000000..46bd9fb
+--- /dev/null
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/package-info.java
+@@ -0,0 +1,5 @@
++/**
++ * Materias, planes de estudios e historiales individuales. El plan define los requisitos y el
++ * historial decide qué operaciones puede realizar cada estudiante.
++ */
++package io.github.sebafloresaced.uniplanner.modelo;
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroEvaluacion.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroEvaluacion.java
+index 2e72df1..81a604c 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroEvaluacion.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroEvaluacion.java
+@@ -4,9 +4,23 @@ import java.time.LocalDate;
+ import java.util.Objects;
+ import java.util.Optional;
+ 
++/**
++ * Base común de las evaluaciones. Distingue la fecha original de la fecha efectiva de
++ * aprobación.
++ */
+ public abstract class RegistroEvaluacion {
++    /** Calificación finita entre 0 y 10. */
+     private final double nota;
++    /** Fecha original, independiente de la confirmación. */
+     private final LocalDate fecha;
++    /**
++     * Registra la nota y la fecha original.
++     *
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha original de la evaluación
++     * @throws IllegalArgumentException si la nota no es finita o queda fuera del intervalo de 0 a 10
++     * @throws NullPointerException si la fecha es nula
++     */
+     protected RegistroEvaluacion(double nota, LocalDate fecha) {
+         if (!Double.isFinite(nota) || nota < 0 || nota > 10)
+             throw new IllegalArgumentException("La nota debe estar entre 0 y 10");
+@@ -14,16 +28,38 @@ public abstract class RegistroEvaluacion {
+         this.fecha = Objects.requireNonNull(fecha, "La fecha no puede ser nula");
+     }
+ 
++    /**
++     * Devuelve la calificación registrada.
++     *
++     * @return la calificación registrada
++     */
+     public double getNota() {
+         return nota;
+     }
+ 
++    /**
++     * Devuelve la fecha original de la evaluación.
++     *
++     * @return la fecha original de la evaluación
++     */
+     public LocalDate getFecha() {
+         return fecha;
+     }
+ 
++    /**
++     * Indica si la evaluación acredita la materia.
++     *
++     * @return {@code true} si la evaluación acredita la materia
++     */
+     public abstract boolean estaAprobada();
+ 
++    /**
++     * Devuelve la fecha del final aprobado o de confirmación de la promoción, o un opcional vacío si
++     * la materia aún no está aprobada.
++     *
++     * @return la fecha del final aprobado o de confirmación de la promoción, o un opcional vacío si
++     *         la materia aún no está aprobada
++     */
+     public abstract Optional<LocalDate> getFechaAprobacion();
+ 
+ }
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroFinal.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroFinal.java
+index 1f87c79..2ab89ea 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroFinal.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroFinal.java
+@@ -3,18 +3,40 @@ package io.github.sebafloresaced.uniplanner.modelo.registros;
+ import java.time.LocalDate;
+ import java.util.Optional;
+ 
++/**
++ * Intento de examen final. La nota mínima para aprobar es 4.
++ */
+ public class RegistroFinal extends RegistroEvaluacion {
++    /** Umbral de aprobación del examen final. */
+     private static final double NOTA_MINIMA_APROBACION = 4;
+ 
++    /**
++     * Registra la nota y la fecha original.
++     *
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha del examen
++     * @throws IllegalArgumentException si la nota no es finita o queda fuera del intervalo de 0 a 10
++     * @throws NullPointerException si la fecha es nula
++     */
+     public RegistroFinal(double nota, LocalDate fecha) {
+         super(nota, fecha);
+     }
+ 
++    /**
++     * Indica si la nota es mayor o igual a 4.
++     *
++     * @return {@code true} si la nota es mayor o igual a 4
++     */
+     @Override
+     public boolean estaAprobada() {
+         return getNota() >= NOTA_MINIMA_APROBACION;
+     }
+ 
++    /**
++     * Devuelve la fecha del examen si fue aprobado o un opcional vacío si hubo aplazo.
++     *
++     * @return la fecha del examen si fue aprobado o un opcional vacío si hubo aplazo
++     */
+     @Override
+     public Optional<LocalDate> getFechaAprobacion() {
+         if (estaAprobada())
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroPromocion.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroPromocion.java
+index d144303..2ba4bac 100644
+--- a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroPromocion.java
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/RegistroPromocion.java
+@@ -4,19 +4,45 @@ import java.time.LocalDate;
+ import java.util.Objects;
+ import java.util.Optional;
+ 
++/**
++ * Promoción que nace pendiente y puede confirmarse una sola vez. La confirmación conserva la
++ * fecha original.
++ */
+ public class RegistroPromocion extends RegistroEvaluacion implements Cloneable {
++    /** Fecha efectiva o {@code null} mientras la promoción esté pendiente. */
+     private LocalDate fechaConfirmacion;
+ 
++    /**
++     * Registra la nota y la fecha original.
++     *
++     * @param nota calificación finita entre 0 y 10, inclusive
++     * @param fecha fecha original de la promoción
++     * @throws IllegalArgumentException si la nota no es finita o queda fuera del intervalo de 0 a 10
++     * @throws NullPointerException si la fecha es nula
++     */
+     public RegistroPromocion(double nota, LocalDate fecha) {
+         super(nota, fecha);
+         fechaConfirmacion = null;
+     }
+ 
++    /**
++     * Indica si la promoción ya fue confirmada.
++     *
++     * @return {@code true} si la promoción ya fue confirmada
++     */
+     @Override
+     public boolean estaAprobada() {
+         return fechaConfirmacion != null;
+     }
+ 
++    /**
++     * Fija la fecha efectiva de aprobación.
++     *
++     * @param fecha día de confirmación, igual o posterior al de la promoción
++     * @throws NullPointerException si la fecha es nula
++     * @throws IllegalStateException si ya se confirmó
++     * @throws IllegalArgumentException si la confirmación es anterior a la promoción
++     */
+     public void confirmar(LocalDate fecha) {
+         Objects.requireNonNull(fecha, "La fecha no puede ser nula");
+ 
+@@ -28,11 +54,22 @@ public class RegistroPromocion extends RegistroEvaluacion implements Cloneable {
+         fechaConfirmacion = fecha;
+     }
+ 
++    /**
++     * Devuelve la fecha de confirmación o un opcional vacío mientras siga pendiente.
++     *
++     * @return la fecha de confirmación o un opcional vacío mientras siga pendiente
++     */
+     @Override
+     public Optional<LocalDate> getFechaAprobacion() {
+         return Optional.ofNullable(fechaConfirmacion);
+     }
+ 
++    /**
++     * Copia la promoción con su nota y sus fechas actuales.
++     *
++     * @return un registro que puede confirmarse independientemente del original si aún está
++     *         pendiente
++     */
+     @Override
+     public RegistroPromocion clone() {
+         try {
+diff --git a/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/package-info.java b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/package-info.java
+new file mode 100644
+index 0000000..889bea0
+--- /dev/null
++++ b/src/main/java/io/github/sebafloresaced/uniplanner/modelo/registros/package-info.java
+@@ -0,0 +1,5 @@
++/**
++ * Notas y fechas de finales y promociones. La fecha de confirmación permite distinguir cuándo se
++ * obtuvo una promoción y cuándo acreditó la materia.
++ */
++package io.github.sebafloresaced.uniplanner.modelo.registros;
