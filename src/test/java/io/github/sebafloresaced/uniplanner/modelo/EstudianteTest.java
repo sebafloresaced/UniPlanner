@@ -6,6 +6,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.time.LocalDate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class EstudianteTest {
@@ -93,5 +95,48 @@ public class EstudianteTest {
                 () -> assertTrue(estudiante2.puedeCursar("A")),
                 () -> assertFalse(estudiante2.puedeCursar("B"))
         );
+    }
+
+    @Test
+    void registrarFinalCorrectamente() {
+        estudiante.iniciarCursada("A");
+        estudiante.regularizar("A");
+
+        assertTrue(estudiante.puedeRendirFinal("A"));
+
+        estudiante.registrarFinal( "A", 8, LocalDate.of(2026, 12, 15));
+
+        assertAll(
+                () -> assertEquals(1, estudiante.getCantidadMateriasAprobadas()),
+                () -> assertFalse(estudiante.puedeRendirFinal("A")),
+                () -> assertEquals(50.0, estudiante.getPorcentajeAvance(), 0.001),
+                () -> assertEquals(8.0, estudiante.getPromedioConAplazos(), 0.001)
+        );
+    }
+
+    @Test
+    void obtenerPlanEstudiosCorrectamente() {
+        assertSame(plan, estudiante.getPlanEstudios());
+    }
+
+    @Test
+    void obtenerRepresentacionTextual() {
+        assertEquals("Sebastián Flores Acedo - Legajo: 12345",
+                estudiante.toString());
+    }
+
+    @Test
+    void estudianteEsIgualASiMismo() {
+        assertTrue(estudiante.equals(estudiante));
+    }
+
+    @Test
+    void estudianteEsDistintoDeNulo() {
+        assertFalse(estudiante.equals(null));
+    }
+
+    @Test
+    void estudianteEsDistintoDeOtroTipo() {
+        assertFalse(estudiante.equals("12345"));
     }
 }

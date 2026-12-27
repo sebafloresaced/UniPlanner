@@ -347,4 +347,21 @@ class HistorialAcademicoTest {
         assertEquals((2 + 5 + 8) / 3.0, historial.getPromedioConAplazos(), DELTA);
         assertEquals((5 + 8) / 2.0, historial.getPromedioSinAplazos(), DELTA);
     }
+
+    @Test
+    void desaprobarCursadaCorrectamente() {
+        historial.iniciarCursada("A");
+        historial.desaprobarCursada("A");
+        assertAll(
+                () -> assertTrue(historial.puedeCursar("A")),
+                () -> assertFalse(historial.puedeRendirFinal("A")),
+                () -> assertFalse(historial.puedeCursar("B")),
+                () -> assertEquals(0, historial.getCantidadMateriasAprobadas())
+        );
+    }
+
+    @Test
+    void obtenerPlanEstudiosCorrectamente() {
+        assertSame(plan, historial.getPlanEstudios());
+    }
 }
