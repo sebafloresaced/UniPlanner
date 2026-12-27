@@ -5,6 +5,7 @@ import io.github.sebafloresaced.uniplanner.excepciones.*;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 public class PlanEstudios {
     private final String nombre;
@@ -18,7 +19,8 @@ public class PlanEstudios {
     }
 
     public void agregarMateria(Materia materia) {
-        if (materia == null) return;
+        Objects.requireNonNull(materia, "La materia no puede ser nula");
+        if (cerrado) throw new PlanCerradoException("No se puede modificar un plan de estudios cerrado");
         String codigo = materia.getCodigo();
         if (materias.containsKey(codigo))
             throw new MateriaDuplicadaException("Esa materia ya está en el plan de estudios");
@@ -32,8 +34,8 @@ public class PlanEstudios {
         return materia;
     }
 
-    public void agregarCorrelativa(String codigoMateria, String codigoCorrelativa)
-                throws CorrelativaCircularException, CorrelativaDuplicadaException, MateriaNoEncontradaException {
+    public void agregarCorrelativa(String codigoMateria, String codigoCorrelativa) {
+        if (cerrado) throw new PlanCerradoException("No se puede modificar un plan de estudios cerrado");
         Materia materia = buscarMateria(codigoMateria);
         Materia correlativa = buscarMateria(codigoCorrelativa);
         materia.agregarCorrelativa(correlativa);
