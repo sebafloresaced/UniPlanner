@@ -14,11 +14,26 @@ public class Materia implements Cloneable {
     private final int horasSemanales;
     private Set<Materia> correlativas = new HashSet<>();
 
-    public Materia(String codigo, String nombre, int anio, int cuatrimentre, int horasSemanales) {
+    public Materia(String codigo, String nombre, int anio, int cuatrimestre, int horasSemanales) {
+        if (codigo == null || codigo.isBlank())
+            throw new IllegalArgumentException("El código de la materia no puede estar vacío");
+
+        if (nombre == null || nombre.isBlank())
+            throw new IllegalArgumentException("El nombre de la materia no puede estar vacío");
+
+        if (anio <= 0)
+            throw new IllegalArgumentException("El año debe ser positivo");
+
+        if (cuatrimestre != 1 && cuatrimestre != 2)
+            throw new IllegalArgumentException("El cuatrimestre debe ser 1 o 2");
+
+        if (horasSemanales <= 0)
+            throw new IllegalArgumentException("La cantidad de horas semanales debe ser positiva");
+
         this.codigo = codigo;
         this.nombre = nombre;
         this.anio = anio;
-        this.cuatrimestre = cuatrimentre;
+        this.cuatrimestre = cuatrimestre;
         this.horasSemanales = horasSemanales;
     }
 
