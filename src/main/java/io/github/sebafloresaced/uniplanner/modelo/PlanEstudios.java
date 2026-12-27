@@ -19,8 +19,8 @@ public class PlanEstudios {
     }
 
     public void agregarMateria(Materia materia) {
+        verificarModificable();
         Objects.requireNonNull(materia, "La materia no puede ser nula");
-        if (cerrado) throw new PlanCerradoException("No se puede modificar un plan de estudios cerrado");
         String codigo = materia.getCodigo();
         if (materias.containsKey(codigo))
             throw new MateriaDuplicadaException("Esa materia ya está en el plan de estudios");
@@ -35,7 +35,7 @@ public class PlanEstudios {
     }
 
     public void agregarCorrelativa(String codigoMateria, String codigoCorrelativa) {
-        if (cerrado) throw new PlanCerradoException("No se puede modificar un plan de estudios cerrado");
+        verificarModificable();
         Materia materia = buscarMateria(codigoMateria);
         Materia correlativa = buscarMateria(codigoCorrelativa);
         materia.agregarCorrelativa(correlativa);
