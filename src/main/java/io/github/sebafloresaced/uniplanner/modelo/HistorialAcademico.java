@@ -8,6 +8,7 @@ import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroFinal;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Consumer;
+import java.util.stream.DoubleStream;
 
 public class HistorialAcademico implements Cloneable {
     private final PlanEstudios planEstudios;
@@ -29,19 +30,13 @@ public class HistorialAcademico implements Cloneable {
 
     // Validación de correlatividades
     private boolean tieneCorrelativasRegularizadas(Materia materia) {
-        for (Materia correlativa : materia.getCorrelativas()) {
-            if (!situaciones.get(correlativa).tieneCursadaAprobada())
-                return false;
-        }
-        return true;
+        return materia.getCorrelativas().stream()
+                .allMatch(c -> situaciones.get(c).tieneCursadaAprobada());
     }
 
     private boolean tieneCorrelativasAprobadas(Materia materia) {
-        for (Materia correlativa : materia.getCorrelativas()) {
-            if (!situaciones.get(correlativa).tieneMateriaAprobada())
-                return false;
-        }
-        return true;
+        return materia.getCorrelativas().stream()
+                .allMatch(c -> situaciones.get(c).tieneMateriaAprobada());
     }
 
     public boolean puedeCursar(String codigo) {
@@ -140,49 +135,48 @@ public class HistorialAcademico implements Cloneable {
 
     // Consultas
     public List<Materia> getMateriasHabilitadas() {
-        List<Materia> habilitadas = new ArrayList<>();
-        for (Materia materia : situaciones.keySet()) {
-            if (puedeCursar(materia.getCodigo()))
-                habilitadas.add(materia);
-        }
-        return habilitadas;
+        return situaciones.keySet().stream()
+                .filter(materia -> puedeCursar(materia.getCodigo()))
+                .toList();
+    }
+
+    public List<Materia> getMateriasAprobadas() {
+        return situaciones.entrySet().stream()
+                .filter(entrada -> entrada.getValue().tieneMateriaAprobada())
+                .map(Map.Entry::getKey)
+                .toList();
     }
 
     public List<Materia> getFinalesHabilitados() {
-        List<Materia> habilitadas = new ArrayList<>();
-        for (Materia materia : situaciones.keySet()) {
-            if (puedeRendirFinal(materia.getCodigo()))
-                habilitadas.add(materia);
-        }
-        return habilitadas;
+        return situaciones.keySet().stream()
+                .filter(materia -> puedeRendirFinal(materia.getCodigo()))
+                .toList();
     }
 
     public List<Materia> getPromocionesPendientes() {
-        List<Materia> pendientes = new ArrayList<>();
-        for (Materia materia : situaciones.keySet()) {
-            if (situaciones.get(materia).tienePromocionPendiente())
-                pendientes.add(materia);
-        }
-        return pendientes;
+        return situaciones.keySet().stream()
+                .filter(materia -> situaciones.get(materia).tienePromocionPendiente())
+                .toList();
+    }
+
+    public List<RegistroFinal> getFinalesRendidos() {
+        return situaciones.values().stream()
+                .flatMap(situacion -> situacion.getFinales().stream())
+                .sorted(Comparator.comparing(RegistroFinal::getFecha))
+                .toList();
     }
 
     // Estadísticas
     public int getCantidadMateriasAprobadas() {
-        int cantidad = 0;
-        for (SituacionAcademica situacion : situaciones.values()) {
-            if (situacion.tieneMateriaAprobada())
-                cantidad++;
-        }
-        return cantidad;
+        return (int) situaciones.values().stream()
+                .filter(SituacionAcademica::tieneMateriaAprobada)
+                .count();
     }
 
     public int getCantidadFinalesPendientes() {
-        int cantidad = 0;
-        for (SituacionAcademica situacion : situaciones.values()) {
-            if (situacion.permiteRendirFinal())
-                cantidad++;
-        }
-        return cantidad;
+        return (int) situaciones.values().stream()
+                .filter(SituacionAcademica::permiteRendirFinal)
+                .count();
     }
 
     public double getPorcentajeAvance() {
@@ -190,26 +184,22 @@ public class HistorialAcademico implements Cloneable {
     }
 
     private double calcularPromedio(boolean incluirAplazos) {
-        double suma = 0;
-        int cantidad = 0;
-        for (SituacionAcademica situacion : situaciones.values()) {
-            Optional<RegistroEvaluacion> aprobacion = situacion.getEvaluacionAprobada();
+        DoubleStream aprobadas = situaciones.values().stream()
+                .map(SituacionAcademica::getEvaluacionAprobada)
+                .flatMap(Optional::stream)
+                .mapToDouble(RegistroEvaluacion::getNota);
 
-            if (aprobacion.isPresent()) {
-                suma += aprobacion.get().getNota();
-                cantidad++;
-            }
+        if (!incluirAplazos)
+            return aprobadas.average().orElse(0.0);
 
-            if (incluirAplazos) {
-                for (RegistroFinal registro : situacion.getFinales()) {
-                    if (!registro.estaAprobada()) {
-                        suma += registro.getNota();
-                        cantidad++;
-                    }
-                }
-            }
-        }
-        return cantidad == 0 ? 0.0 : suma / cantidad;
+        DoubleStream aplazos = situaciones.values().stream()
+                .flatMap(situacion -> situacion.getFinales().stream())
+                .filter(registro -> !registro.estaAprobada())
+                .mapToDouble(RegistroFinal::getNota);
+
+        return DoubleStream.concat(aprobadas, aplazos)
+                .average()
+                .orElse(0.0);
     }
 
     public double getPromedioConAplazos() {
@@ -218,6 +208,12 @@ public class HistorialAcademico implements Cloneable {
 
     public double getPromedioSinAplazos() {
         return calcularPromedio(false);
+    }
+
+    public int getCantidadTotalAplazos() {
+        return situaciones.values().stream()
+                .mapToInt(SituacionAcademica::getCantidadAplazos)
+                .sum();
     }
 
     // Auxiliar
