@@ -4,6 +4,9 @@ import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularExcept
 import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,12 +22,45 @@ class MateriaTest {
         materiaC = new Materia("C", "Programación C", 2, 1, 6);
     }
 
-    @Test // Indica que el metodo es una prueba
+    // Validación de atributos
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "   ", "\t"})
+    void rechazarCodigoVacio(String codigo) {
+        assertThrows(IllegalArgumentException.class, () -> new Materia(codigo, "Prueba", 1, 1, 6));
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "   ", "\t"})
+    void rechazarNombreVacio(String nombre) {
+        assertThrows(IllegalArgumentException.class, () -> new Materia("D", nombre, 1, 1, 6));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0})
+    void rechazarAnioInvalido(int anio) {
+        assertThrows(IllegalArgumentException.class, () -> new Materia("D", "Prueba", anio, 1, 6));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0, 3})
+    void rechazarCuatrimestreInvalido(int cuatrimestre) {
+        assertThrows(IllegalArgumentException.class, () -> new Materia("D", "Prueba", 1, cuatrimestre, 6));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {-1, 0})
+    void rechazarHorasSemanalesInvalidas(int hs) {
+        assertThrows(IllegalArgumentException.class, () -> new Materia("D", "Prueba", 1, 1, hs));
+    }
+
+    // Igualdad
+    @Test
     void materiasConMismoCodigoSonIguales() {
         Materia m1 = new Materia("P1", "Programación A", 1, 1, 6);
         Materia m2 = new Materia(new String("P1"), "Programación A", 1, 1, 6);
-
-        assertEquals(m1, m2); // assertEquals(esperado, obtenido)
+        assertEquals(m1, m2);
     }
 
     @Test
@@ -34,10 +70,11 @@ class MateriaTest {
 
     @Test
     void materiasIgualesTienenMismoHashCode() {
-        Materia otra = new Materia("A", "Otra materia", 2, 1, 4);
+        Materia otra = new Materia("A", "Otra materia", 3, 2, 8);
         assertEquals(materiaA.hashCode(), otra.hashCode());
     }
 
+    // Correlatividades
     @Test
     void agregarCorrelativaCorrectamente() {
         materiaB.agregarCorrelativa(materiaA);
@@ -75,6 +112,7 @@ class MateriaTest {
         assertTrue(materiaC.getCorrelativas().isEmpty());
     }
 
+    // Clonación
     @Test
     void clonEsInstanciaDiferente() {
         Materia clon = materiaA.clone();
