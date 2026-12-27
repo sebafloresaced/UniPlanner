@@ -16,10 +16,6 @@ public class EnCurso implements EstadoMateria {
 
     // Transiciones
     @Override
-    public EstadoMateria iniciarCursada() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está en curso");
-    }
-    @Override
     public EstadoMateria desaprobarCursada() throws TransicionInvalidaException {
         return new SinIniciar();
     }
@@ -33,18 +29,6 @@ public class EnCurso implements EstadoMateria {
             return new Aprobada();
         }
         return new PromocionPendiente();
-    }
-    @Override
-    public EstadoMateria aprobarFinal() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia está en curso");
-    }
-    @Override
-    public EstadoMateria desaprobarFinal() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia está en curso");
-    }
-    @Override
-    public EstadoMateria confirmarPromocion() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia está en curso");
     }
 
 }

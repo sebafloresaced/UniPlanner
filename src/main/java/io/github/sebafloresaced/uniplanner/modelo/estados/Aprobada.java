@@ -14,34 +14,4 @@ public class Aprobada implements EstadoMateria {
         return true;
     }
 
-    // Transiciones
-    @Override
-    public EstadoMateria iniciarCursada() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-    @Override
-    public EstadoMateria desaprobarCursada() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-    @Override
-    public EstadoMateria regularizar() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-    @Override
-    public EstadoMateria promocionar(boolean correlativasAprobadas) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-    @Override
-    public EstadoMateria aprobarFinal() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-    @Override
-    public EstadoMateria desaprobarFinal() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-    @Override
-    public EstadoMateria confirmarPromocion() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia ya está aprobada");
-    }
-
 }

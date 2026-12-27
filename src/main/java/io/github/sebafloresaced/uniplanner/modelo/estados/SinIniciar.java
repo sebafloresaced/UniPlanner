@@ -19,30 +19,6 @@ public class SinIniciar implements EstadoMateria {
     public EstadoMateria iniciarCursada() throws TransicionInvalidaException {
         return new EnCurso();
     }
-    @Override
-    public EstadoMateria desaprobarCursada() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia no se cursó");
-    }
-    @Override
-    public EstadoMateria regularizar() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia no se cursó");
-    }
-    @Override
-    public EstadoMateria promocionar(boolean correlativasAprobadas) throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia no se cursó");
-    }
-    @Override
-    public EstadoMateria aprobarFinal() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia no se cursó");
-    }
-    @Override
-    public EstadoMateria desaprobarFinal() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia no se cursó");
-    }
-    @Override
-    public EstadoMateria confirmarPromocion() throws TransicionInvalidaException {
-        throw new TransicionInvalidaException("La materia no se cursó");
-    }
 
     @Override
     public boolean permiteIniciarCursada() {

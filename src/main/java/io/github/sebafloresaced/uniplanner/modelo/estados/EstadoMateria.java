@@ -17,12 +17,32 @@ public interface EstadoMateria {
     }
 
     // Transiciones
-    public EstadoMateria iniciarCursada() throws TransicionInvalidaException;
-    public EstadoMateria desaprobarCursada() throws TransicionInvalidaException;
-    public EstadoMateria regularizar() throws TransicionInvalidaException;
-    public EstadoMateria promocionar(boolean correlativasAprobadas) throws TransicionInvalidaException;
-    public EstadoMateria aprobarFinal() throws TransicionInvalidaException;
-    public EstadoMateria desaprobarFinal() throws TransicionInvalidaException;
-    public EstadoMateria confirmarPromocion() throws TransicionInvalidaException;
+    default  EstadoMateria iniciarCursada() {
+        throw new TransicionInvalidaException("");
+    }
+
+    default  EstadoMateria desaprobarCursada() {
+        throw new TransicionInvalidaException("");
+    }
+
+    default  EstadoMateria regularizar() {
+        throw new TransicionInvalidaException("");
+    }
+
+    default  EstadoMateria promocionar(boolean correlativasAprobadas) {
+        throw new TransicionInvalidaException("");
+    }
+
+    default  EstadoMateria aprobarFinal() {
+        throw new TransicionInvalidaException("");
+    }
+
+    default  EstadoMateria desaprobarFinal() {
+        throw new TransicionInvalidaException("");
+    }
+
+    default  EstadoMateria confirmarPromocion() {
+        throw new TransicionInvalidaException("");
+    }
 
 }
