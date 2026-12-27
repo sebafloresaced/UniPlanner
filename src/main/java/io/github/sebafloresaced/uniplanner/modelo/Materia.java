@@ -50,7 +50,7 @@ public class Materia implements Cloneable {
         return codigo.hashCode();
     }
 
-    public void agregarCorrelativa(Materia materia) throws CorrelativaDuplicadaException, CorrelativaCircularException {
+    void agregarCorrelativa(Materia materia) throws CorrelativaDuplicadaException, CorrelativaCircularException {
         if (correlativas.contains(materia)) {
             throw new CorrelativaDuplicadaException("La materia ya contiene esta correlativa");
         }
