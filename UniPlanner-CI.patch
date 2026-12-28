@@ -1,0 +1,76 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..5556203
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,39 @@
++name: CI
++
++on:
++  push:
++  pull_request:
++    branches: [main]
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++jobs:
++  verificar:
++    name: Pruebas y cobertura con Java 21
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - name: Descargar el código
++        uses: actions/checkout@v6
++        with:
++          persist-credentials: false
++
++      - name: Configurar Java 21 y la caché de Maven
++        uses: actions/setup-java@v5
++        with:
++          distribution: temurin
++          java-version: '21'
++          cache: maven
++
++      - name: Compilar, ejecutar JUnit y generar la cobertura
++        run: mvn --batch-mode --no-transfer-progress clean verify
++
++      - name: Guardar el informe de JaCoCo
++        uses: actions/upload-artifact@v7
++        with:
++          name: cobertura-jacoco
++          path: target/site/jacoco/
++          if-no-files-found: error
++          retention-days: 14
+diff --git a/README.md b/README.md
+index 57f2a3f..6af348f 100644
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+ # UniPlanner
+ 
++[![CI](https://github.com/sebafloresaced/UniPlanner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sebafloresaced/UniPlanner/actions/workflows/ci.yml)
++
+ UniPlanner es un proyecto en Java para consultar qué materias podés cursar, qué finales tenés habilitados y cuánto avanzaste en tu carrera según tu plan de estudios.
+ 
+ **Estado del proyecto** · El modelo académico funciona en memoria y cuenta con pruebas automatizadas. La interfaz de usuario y el guardado de datos entre sesiones están pendientes.
+@@ -29,6 +31,10 @@ mvn clean verify
+ 
+ Maven compila el proyecto, ejecuta las pruebas de JUnit 5 y genera el informe de cobertura de JaCoCo en `target/site/jacoco/index.html`. Para ejecutar únicamente las pruebas, usá `mvn test`.
+ 
++### Integración continua
++
++[GitHub Actions](https://github.com/sebafloresaced/UniPlanner/actions/workflows/ci.yml) ejecuta las pruebas con Java 21 en cada push y en las pull requests hacia `main`. Para consultar la cobertura, abrí una ejecución exitosa, descargá `cobertura-jacoco` en la sección **Artifacts** y abrí `index.html` después de extraer el ZIP. Los informes se conservan durante 14 días.
++
+ ## Ejemplo de uso
+ 
+ Guardá el siguiente ejemplo como `Ejemplo.java` en la raíz del proyecto. Después de compilar con Maven, ejecutalo con `java -cp target/classes Ejemplo.java`.
+@@ -78,7 +84,6 @@ javadoc -locale es -private -encoding UTF-8 -d target/apidocs -sourcepath src/ma
+ 
+ ## Próximos pasos
+ 
+-- Ejecutar las pruebas automáticamente con GitHub Actions.
+ - Incorporar una interfaz de consola.
+ - Guardar los historiales con JDBC y H2.
+ - Desarrollar la interfaz de escritorio y la planificación de cuatrimestres.

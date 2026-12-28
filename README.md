@@ -1,5 +1,7 @@
 # UniPlanner
 
+[![CI](https://github.com/sebafloresaced/UniPlanner/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sebafloresaced/UniPlanner/actions/workflows/ci.yml)
+
 UniPlanner es un proyecto en Java para consultar qué materias podés cursar, qué finales tenés habilitados y cuánto avanzaste en tu carrera según tu plan de estudios.
 
 **Estado del proyecto** · El modelo académico funciona en memoria y cuenta con pruebas automatizadas. La interfaz de usuario y el guardado de datos entre sesiones están pendientes.
@@ -28,6 +30,10 @@ mvn clean verify
 ```
 
 Maven compila el proyecto, ejecuta las pruebas de JUnit 5 y genera el informe de cobertura de JaCoCo en `target/site/jacoco/index.html`. Para ejecutar únicamente las pruebas, usá `mvn test`.
+
+### Integración continua
+
+[GitHub Actions](https://github.com/sebafloresaced/UniPlanner/actions/workflows/ci.yml) ejecuta las pruebas con Java 21 en cada push y en las pull requests hacia `main`. Para consultar la cobertura, abrí una ejecución exitosa, descargá `cobertura-jacoco` en la sección **Artifacts** y abrí `index.html` después de extraer el ZIP. Los informes se conservan durante 14 días.
 
 ## Ejemplo de uso
 
@@ -78,7 +84,6 @@ javadoc -locale es -private -encoding UTF-8 -d target/apidocs -sourcepath src/ma
 
 ## Próximos pasos
 
-- Ejecutar las pruebas automáticamente con GitHub Actions.
 - Incorporar una interfaz de consola.
 - Guardar los historiales con JDBC y H2.
 - Desarrollar la interfaz de escritorio y la planificación de cuatrimestres.
