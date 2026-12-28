@@ -1,9 +1,10 @@
-package io.github.sebafloresaced.uniplanner.persistencia.json;
+package io.github.sebafloresaced.uniplanner.modelo;
 
 import io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException;
 import io.github.sebafloresaced.uniplanner.excepciones.PlanCerradoException;
 import io.github.sebafloresaced.uniplanner.modelo.Materia;
 import io.github.sebafloresaced.uniplanner.modelo.PlanEstudios;
+import io.github.sebafloresaced.uniplanner.persistencia.json.GestorPlanJSON;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -79,15 +80,13 @@ class GestorPlanJSONTest {
         PlanEstudios definitivo = gestor.importar(archivo);
         assertTrue(definitivo.estaCerrado());
         assertEquals(3, definitivo.getCantidadMaterias());
-        assertEquals(Set.of(definitivo.buscarMateria("B")),
-                definitivo.buscarMateria("C").getCorrelativas());
+        assertEquals(Set.of(definitivo.buscarMateria("B")), definitivo.buscarMateria("C").getCorrelativas());
         assertEquals(2, plan.getCantidadMaterias());
     }
 
     @Test
     void conservarBorradorVacio() throws IOException {
         gestor.exportar(new PlanEstudios("Borrador"), archivo);
-
         PlanEstudios recuperado = gestor.importar(archivo);
         assertFalse(recuperado.estaCerrado());
         assertEquals(0, recuperado.getCantidadMaterias());

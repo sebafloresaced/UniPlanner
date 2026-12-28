@@ -37,7 +37,32 @@ class PlanEstudiosMapperTest {
     }
 
     private PlanEstudiosDTO dto(MateriaDTO... materias) {
-        return new PlanEstudiosDTO("Plan de prueba", List.of(materias));
+        return new PlanEstudiosDTO("Plan de prueba", List.of(materias), true);
+    }
+
+    @Test
+    void conservarPlanAbiertoAlConvertir() {
+        PlanEstudios abierto = new PlanEstudios("Plan abierto");
+        PlanEstudios recuperado = PlanEstudiosMapper.toModelo(PlanEstudiosMapper.toDTO(abierto));
+        assertFalse(recuperado.estaCerrado());
+    }
+
+    @Test
+    void permitirModificarPlanAbiertoRecuperado() {
+        PlanEstudios abierto = new PlanEstudios("Plan abierto");
+        PlanEstudios recuperado = PlanEstudiosMapper.toModelo(PlanEstudiosMapper.toDTO(abierto));
+        recuperado.agregarMateria(new Materia("A", "Programación A", 1, 1, 6));
+        assertEquals(1, recuperado.getCantidadMaterias());
+    }
+
+    @Test
+    void permitirImportarPlanAbiertoVacio() {
+        PlanEstudiosDTO dto = new PlanEstudiosDTO("Borrador", List.of(), false);
+        PlanEstudios recuperado = PlanEstudiosMapper.toModelo(dto);
+        assertAll(
+                () -> assertFalse(recuperado.estaCerrado()),
+                () -> assertEquals(0, recuperado.getCantidadMaterias())
+        );
     }
 
     // Exportación
@@ -47,8 +72,7 @@ class PlanEstudiosMapperTest {
         List<MateriaDTO> materias = resultado.getMaterias();
 
         assertEquals(plan.getNombre(), resultado.getNombre());
-        assertEquals(List.of("A", "B", "C"),
-                materias.stream().map(MateriaDTO::getCodigo).toList());
+        assertEquals(List.of("A", "B", "C"), materias.stream().map(MateriaDTO::getCodigo).toList());
         assertTrue(materias.get(0).getCorrelativas().isEmpty());
         assertEquals(List.of("A"), materias.get(1).getCorrelativas());
         assertEquals(List.of("A", "B"), materias.get(2).getCorrelativas());
