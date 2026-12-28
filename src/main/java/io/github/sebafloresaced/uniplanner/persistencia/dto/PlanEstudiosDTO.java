@@ -7,7 +7,7 @@ import java.util.List;
 
 public class PlanEstudiosDTO {
     private String nombre;
-    private List<MateriaDTO> materias;
+    private List<MateriaDTO> materias = new ArrayList<>();
 
     public PlanEstudiosDTO() { }
 
@@ -29,7 +29,7 @@ public class PlanEstudiosDTO {
     }
 
     public void setMaterias(List<MateriaDTO> materias) {
-        this.materias = materias;
+        this.materias = new ArrayList<>(materias);
     }
 
 }

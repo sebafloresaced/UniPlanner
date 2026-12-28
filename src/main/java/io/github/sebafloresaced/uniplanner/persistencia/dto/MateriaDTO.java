@@ -9,7 +9,7 @@ public class MateriaDTO {
     private int anio;
     private int cuatrimestre;
     private int horasSemanales;
-    private List<String> correlativas;
+    private List<String> correlativas = new ArrayList<>();
 
     public MateriaDTO() { }
 
@@ -67,7 +67,7 @@ public class MateriaDTO {
     }
 
     public void setCorrelativas(List<String> correlativas) {
-        this.correlativas = correlativas;
+        this.correlativas = new ArrayList<>(correlativas);
     }
 
 }
