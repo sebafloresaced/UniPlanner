@@ -22,7 +22,7 @@ public final class PlanEstudiosMapper {
                 .map(PlanEstudiosMapper::toDTO)
                 .toList();
 
-        return new PlanEstudiosDTO(plan.getNombre(), materias);
+        return new PlanEstudiosDTO(plan.getNombre(), materias, plan.estaCerrado());
     }
 
     public static PlanEstudios toModelo(PlanEstudiosDTO dto) {
@@ -41,7 +41,9 @@ public final class PlanEstudiosMapper {
             }
         }
 
-        plan.cerrarPlan();
+        if (dto.isCerrado())
+            plan.cerrarPlan();
+
         return plan;
     }
 

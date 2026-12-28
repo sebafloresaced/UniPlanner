@@ -8,12 +8,22 @@ import java.util.List;
 public class PlanEstudiosDTO {
     private String nombre;
     private List<MateriaDTO> materias = new ArrayList<>();
+    private boolean cerrado;
 
     public PlanEstudiosDTO() { }
 
-    public PlanEstudiosDTO(String nombre, List<MateriaDTO> materias) {
+    public PlanEstudiosDTO(String nombre, List<MateriaDTO> materias, boolean cerrado) {
         this.nombre = nombre;
         this.materias = new ArrayList<>(materias);
+        this.cerrado = cerrado;
+    }
+
+    public boolean isCerrado() {
+        return cerrado;
+    }
+
+    public void setCerrado(boolean cerrado) {
+        this.cerrado = cerrado;
     }
 
     public String getNombre() {
