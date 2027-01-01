@@ -16,6 +16,7 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -195,5 +196,36 @@ class GestorPlanJSONTest {
     @Test
     void rechazarRutaNulaAlImportar() {
         assertThrows(NullPointerException.class, () -> gestor.importar(null));
+    }
+
+    @Test
+    void reemplazarArchivoExistente() throws IOException {
+        gestor.exportar(plan, archivo);
+        PlanEstudios nuevo = new PlanEstudios("Nuevo plan");
+        gestor.exportar(nuevo, archivo);
+        PlanEstudios recuperado = gestor.importar(archivo);
+        assertEquals("Nuevo plan", recuperado.getNombre());
+        assertEquals(0, recuperado.getCantidadMaterias());
+    }
+
+    @Test
+    void noDejarArchivosTemporales() throws IOException {
+        gestor.exportar(plan, archivo);
+        try (Stream<Path> archivos = Files.list(directorio)) {
+            assertEquals(1, archivos.count());
+        }
+    }
+
+    @Test
+    void eliminarTemporalSiFallaElMovimiento() throws IOException {
+        Path destino = Files.createDirectory(directorio.resolve("destino"));
+        Files.writeString(destino.resolve("original.txt"), "Contenido");
+        assertThrows(IOException.class,
+                () -> gestor.exportar(plan, destino));
+        assertEquals("Contenido",
+                Files.readString(destino.resolve("original.txt")));
+        try (Stream<Path> archivos = Files.list(directorio)) {
+            assertEquals(1, archivos.count());
+        }
     }
 }

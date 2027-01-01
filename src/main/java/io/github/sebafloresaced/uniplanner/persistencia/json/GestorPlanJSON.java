@@ -13,6 +13,7 @@ import tools.jackson.databind.DeserializationFeature;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.Objects;
 
 public class GestorPlanJSON {
@@ -33,7 +34,7 @@ public class GestorPlanJSON {
 
         try {
             String json = mapper.writeValueAsString(dto);
-            Files.writeString(ruta, json);
+            escribirAtomicamente(ruta, json);
         } catch (JacksonException e) {
             throw new PersistenciaException("No se pudo serializar el plan de estudios", e);
         }
@@ -54,5 +55,27 @@ public class GestorPlanJSON {
             throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios");
 
         return PlanEstudiosMapper.toModelo(dto);
+    }
+
+    private void escribirAtomicamente(Path ruta, String json) throws IOException {
+        Path destino = ruta.toAbsolutePath();
+        Path directorio = destino.getParent();
+
+        if (directorio == null)
+            throw new IOException("La ruta debe indicar un archivo");
+
+        Path temporal = Files.createTempFile(directorio, ".uniplanner-", ".tmp");
+
+        try {
+            Files.writeString(temporal, json);
+            Files.move(temporal, destino, StandardCopyOption.ATOMIC_MOVE);
+        } catch (IOException | RuntimeException error) {
+            try {
+                Files.deleteIfExists(temporal);
+            } catch (IOException | SecurityException limpieza) {
+                error.addSuppressed(limpieza);
+            }
+            throw error;
+        }
     }
 }
