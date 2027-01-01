@@ -12,4 +12,8 @@ public class UniPlannerException extends RuntimeException {
     public UniPlannerException(String message) {
         super(message);
     }
+
+    public UniPlannerException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

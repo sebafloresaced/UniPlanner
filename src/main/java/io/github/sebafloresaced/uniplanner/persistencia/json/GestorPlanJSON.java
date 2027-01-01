@@ -1,9 +1,11 @@
 package io.github.sebafloresaced.uniplanner.persistencia.json;
 
+import io.github.sebafloresaced.uniplanner.excepciones.FormatoPlanInvalidoException;
+import io.github.sebafloresaced.uniplanner.excepciones.PersistenciaException;
 import io.github.sebafloresaced.uniplanner.modelo.PlanEstudios;
 import io.github.sebafloresaced.uniplanner.persistencia.dto.PlanEstudiosDTO;
 import io.github.sebafloresaced.uniplanner.persistencia.mapper.PlanEstudiosMapper;
-
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.DeserializationFeature;
@@ -28,14 +30,29 @@ public class GestorPlanJSON {
         Objects.requireNonNull(plan, "El plan no puede ser nulo");
         Objects.requireNonNull(ruta, "La ruta no puede ser nula");
         PlanEstudiosDTO dto = PlanEstudiosMapper.toDTO(plan);
-        String json = mapper.writeValueAsString(dto);
-        Files.writeString(ruta, json);
+
+        try {
+            String json = mapper.writeValueAsString(dto);
+            Files.writeString(ruta, json);
+        } catch (JacksonException e) {
+            throw new PersistenciaException("No se pudo serializar el plan de estudios", e);
+        }
     }
 
     public PlanEstudios importar(Path ruta) throws IOException {
         Objects.requireNonNull(ruta, "La ruta no puede ser nula");
         String json = Files.readString(ruta);
-        PlanEstudiosDTO dto = mapper.readValue(json, PlanEstudiosDTO.class);
+        PlanEstudiosDTO dto;
+
+        try {
+            dto = mapper.readValue(json, PlanEstudiosDTO.class);
+        } catch (JacksonException e) {
+            throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios válido", e);
+        }
+
+        if (dto == null)
+            throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios");
+
         return PlanEstudiosMapper.toModelo(dto);
     }
 }

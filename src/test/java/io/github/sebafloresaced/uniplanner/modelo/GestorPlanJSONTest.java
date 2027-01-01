@@ -1,5 +1,6 @@
 package io.github.sebafloresaced.uniplanner.modelo;
 
+import io.github.sebafloresaced.uniplanner.excepciones.FormatoPlanInvalidoException;
 import io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException;
 import io.github.sebafloresaced.uniplanner.excepciones.PlanCerradoException;
 import io.github.sebafloresaced.uniplanner.modelo.Materia;
@@ -156,16 +157,28 @@ class GestorPlanJSONTest {
     @Test
     void rechazarJsonIncompleto() throws IOException {
         Files.writeString(archivo, "{");
-        assertThrows(JacksonException.class, () -> gestor.importar(archivo));
+        FormatoPlanInvalidoException excepcion = assertThrows(
+                FormatoPlanInvalidoException.class,
+                () -> gestor.importar(archivo));
+        assertInstanceOf(JacksonException.class, excepcion.getCause());
     }
 
     @Test
     void rechazarPropiedadDesconocida() throws IOException {
         Files.writeString(archivo, """
-                {"nombre":"Plan","cerrado":false,"materias":[],"campoExtra":1}
-                """);
+            {"nombre":"Plan","cerrado":false,
+             "materias":[],"campoExtra":1}
+            """);
 
-        assertThrows(JacksonException.class, () -> gestor.importar(archivo));
+        assertThrows(FormatoPlanInvalidoException.class,
+                () -> gestor.importar(archivo));
+    }
+
+    @Test
+    void rechazarContenidoJsonNulo() throws IOException {
+        Files.writeString(archivo, "null");
+        assertThrows(FormatoPlanInvalidoException.class,
+                () -> gestor.importar(archivo));
     }
 
     @Test
