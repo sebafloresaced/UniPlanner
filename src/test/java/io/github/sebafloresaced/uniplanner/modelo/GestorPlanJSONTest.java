@@ -9,8 +9,12 @@ import io.github.sebafloresaced.uniplanner.persistencia.json.GestorPlanJSON;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 import tools.jackson.core.JacksonException;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
@@ -227,5 +231,56 @@ class GestorPlanJSONTest {
         try (Stream<Path> archivos = Files.list(directorio)) {
             assertEquals(1, archivos.count());
         }
+    }
+
+    // Planes predeterminados
+    @Test
+    void cargarPlanPredeterminado() throws IOException {
+        PlanEstudios plan = gestor.cargarPredeterminado("ejemplo");
+        assertAll(
+                () -> assertEquals("Plan de ejemplo", plan.getNombre()),
+                () -> assertEquals(3, plan.getCantidadMaterias()),
+                () -> assertTrue(plan.estaCerrado())
+        );
+    }
+
+    @Test
+    void conservarCorrelativasDePlanPredeterminado() throws IOException {
+        PlanEstudios plan = gestor.cargarPredeterminado("ejemplo");
+
+        Materia a = plan.buscarMateria("A");
+        Materia b = plan.buscarMateria("B");
+        Materia c = plan.buscarMateria("C");
+
+        assertAll(
+                () -> assertTrue(a.getCorrelativas().isEmpty()),
+                () -> assertEquals(Set.of(a), b.getCorrelativas()),
+                () -> assertEquals(Set.of(b), c.getCorrelativas())
+        );
+    }
+
+    @Test
+    void rechazarPlanPredeterminadoInexistente() {
+        assertThrows(FileNotFoundException.class,
+                () -> gestor.cargarPredeterminado("inexistente"));
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {" ", "../archivo", "plan.json", "a/b"})
+    void rechazarIdentificadorInvalido(String nombre) {
+        assertThrows(IllegalArgumentException.class,
+                () -> gestor.cargarPredeterminado(nombre));
+    }
+
+    @Test
+    void cargarPlanesPredeterminadosIndependientes() throws IOException {
+        PlanEstudios primero = gestor.cargarPredeterminado("ejemplo");
+        PlanEstudios segundo = gestor.cargarPredeterminado("ejemplo");
+
+        assertNotSame(primero, segundo);
+        assertNotSame(
+                primero.buscarMateria("A"),
+                segundo.buscarMateria("A"));
     }
 }

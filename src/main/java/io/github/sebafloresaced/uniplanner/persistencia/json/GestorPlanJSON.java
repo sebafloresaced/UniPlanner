@@ -10,7 +10,10 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.DeserializationFeature;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -42,19 +45,21 @@ public class GestorPlanJSON {
 
     public PlanEstudios importar(Path ruta) throws IOException {
         Objects.requireNonNull(ruta, "La ruta no puede ser nula");
-        String json = Files.readString(ruta);
-        PlanEstudiosDTO dto;
+        return deserializar(Files.readString(ruta));
+    }
 
-        try {
-            dto = mapper.readValue(json, PlanEstudiosDTO.class);
-        } catch (JacksonException e) {
-            throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios válido", e);
+    public PlanEstudios cargarPredeterminado(String nombre) throws IOException {
+        if (nombre == null || !nombre.matches("[a-zA-Z0-9_-]+"))
+            throw new IllegalArgumentException("El identificador del plan no es válido");
+
+        String ruta = "/planes/" + nombre + ".json";
+
+        try (InputStream entrada = GestorPlanJSON.class.getResourceAsStream(ruta)) {
+            if (entrada == null)
+                throw new FileNotFoundException("No se encontró el plan " + nombre);
+            String json = new String(entrada.readAllBytes(), StandardCharsets.UTF_8);
+            return deserializar(json);
         }
-
-        if (dto == null)
-            throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios");
-
-        return PlanEstudiosMapper.toModelo(dto);
     }
 
     private void escribirAtomicamente(Path ruta, String json) throws IOException {
@@ -77,5 +82,20 @@ public class GestorPlanJSON {
             }
             throw error;
         }
+    }
+
+    private PlanEstudios deserializar(String json) {
+        PlanEstudiosDTO dto;
+
+        try {
+            dto = mapper.readValue(json, PlanEstudiosDTO.class);
+        } catch (JacksonException e) {
+            throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios válido", e);
+        }
+
+        if (dto == null)
+            throw new FormatoPlanInvalidoException("El archivo no contiene un plan de estudios");
+
+        return PlanEstudiosMapper.toModelo(dto);
     }
 }

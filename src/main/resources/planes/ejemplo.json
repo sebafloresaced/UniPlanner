@@ -1,0 +1,30 @@
+{
+  "nombre": "Plan de ejemplo",
+  "cerrado": true,
+  "materias": [
+    {
+      "codigo": "A",
+      "nombre": "Programación A",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "correlativas": []
+    },
+    {
+      "codigo": "B",
+      "nombre": "Programación B",
+      "anio": 1,
+      "cuatrimestre": 2,
+      "horasSemanales": 6,
+      "correlativas": ["A"]
+    },
+    {
+      "codigo": "C",
+      "nombre": "Programación orientada a objetos",
+      "anio": 2,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "correlativas": ["B"]
+    }
+  ]
+}
