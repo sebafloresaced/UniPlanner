@@ -501,4 +501,63 @@ public class HistorialAcademico implements Cloneable {
         this.situaciones = copia.situaciones;
     }
 
+    // Consultas sobre Optativas
+    public int getCreditosOptativosAprobados() {
+        return getMateriasAprobadas().stream()
+                .filter(Materia::esOptativa)
+                .mapToInt(Materia::getCreditos)
+                .sum();
+    }
+
+    public int getCreditosOptativosPendientes() {
+        return Math.max(0, planEstudios.getCreditosOptativosRequeridos()
+                - getCreditosOptativosAprobados());
+    }
+
+    public boolean cumpleCreditosOptativos() {
+        return getCreditosOptativosPendientes() == 0;
+    }
+
+    public List<Materia> getOptativasHabilitadas() {
+        return getMateriasHabilitadas().stream()
+                .filter(Materia::esOptativa)
+                .toList();
+    }
+
+    // Consultas sobre diplomaturas
+    public boolean cumpleRequisitosDiplomatura(String codigo) {
+        Diplomatura diplomatura = planEstudios.buscarDiplomatura(codigo);
+        return diplomatura.getMateriasRequeridas().stream()
+                .allMatch(m -> situaciones.get(m).tieneMateriaAprobada());
+    }
+
+    public double getPorcentajeAvanceDiplomatura(String codigo) {
+        Diplomatura diplomatura = planEstudios.buscarDiplomatura(codigo);
+        Set<Materia> requeridas = diplomatura.getMateriasRequeridas();
+        long aprobadas = requeridas.stream()
+                .filter(m -> situaciones.get(m).tieneMateriaAprobada())
+                .count();
+
+        return 100.0 * aprobadas / requeridas.size();
+    }
+
+    public List<Materia> getMateriasPendientesDiplomatura(String codigo) {
+        Diplomatura diplomatura = planEstudios.buscarDiplomatura(codigo);
+        return diplomatura.getMateriasRequeridas().stream()
+                .filter(m -> !situaciones.get(m).tieneMateriaAprobada())
+                .toList();
+    }
+
+    public List<Diplomatura> getDiplomaturasCompletadas() {
+        return planEstudios.getDiplomaturas().stream()
+                .filter(d -> cumpleRequisitosDiplomatura(d.getCodigo()))
+                .toList();
+    }
+
+    public List<Diplomatura> getDiplomaturasPendientes() {
+        return planEstudios.getDiplomaturas().stream()
+                .filter(d -> !cumpleRequisitosDiplomatura(d.getCodigo()))
+                .toList();
+    }
+
 }

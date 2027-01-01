@@ -1,4 +1,4 @@
-package io.github.sebafloresaced.uniplanner.modelo;
+package io.github.sebafloresaced.uniplanner.persistencia.mapper;
 
 import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularException;
 import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
@@ -8,7 +8,6 @@ import io.github.sebafloresaced.uniplanner.modelo.Materia;
 import io.github.sebafloresaced.uniplanner.modelo.PlanEstudios;
 import io.github.sebafloresaced.uniplanner.persistencia.dto.MateriaDTO;
 import io.github.sebafloresaced.uniplanner.persistencia.dto.PlanEstudiosDTO;
-import io.github.sebafloresaced.uniplanner.persistencia.mapper.PlanEstudiosMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

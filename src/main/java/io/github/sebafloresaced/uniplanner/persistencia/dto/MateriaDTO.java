@@ -1,5 +1,7 @@
 package io.github.sebafloresaced.uniplanner.persistencia.dto;
 
+import io.github.sebafloresaced.uniplanner.modelo.TipoMateria;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +11,7 @@ public class MateriaDTO {
     private int anio;
     private int cuatrimestre;
     private int horasSemanales;
+    private TipoMateria tipo = TipoMateria.OBLIGATORIA;
     private List<String> correlativas = new ArrayList<>();
 
     public MateriaDTO() { }
@@ -68,6 +71,14 @@ public class MateriaDTO {
 
     public void setCorrelativas(List<String> correlativas) {
         this.correlativas = new ArrayList<>(correlativas);
+    }
+
+    public TipoMateria getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TipoMateria tipo) {
+        this.tipo = tipo;
     }
 
 }

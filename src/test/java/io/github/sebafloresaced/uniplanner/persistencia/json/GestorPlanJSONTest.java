@@ -1,11 +1,10 @@
-package io.github.sebafloresaced.uniplanner.modelo;
+package io.github.sebafloresaced.uniplanner.persistencia.json;
 
 import io.github.sebafloresaced.uniplanner.excepciones.FormatoPlanInvalidoException;
 import io.github.sebafloresaced.uniplanner.excepciones.MateriaNoEncontradaException;
 import io.github.sebafloresaced.uniplanner.excepciones.PlanCerradoException;
 import io.github.sebafloresaced.uniplanner.modelo.Materia;
 import io.github.sebafloresaced.uniplanner.modelo.PlanEstudios;
-import io.github.sebafloresaced.uniplanner.persistencia.json.GestorPlanJSON;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

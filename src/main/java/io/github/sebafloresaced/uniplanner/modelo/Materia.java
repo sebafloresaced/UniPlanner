@@ -4,6 +4,7 @@ import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaCircularExcept
 import io.github.sebafloresaced.uniplanner.excepciones.CorrelativaDuplicadaException;
 
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -25,6 +26,11 @@ public class Materia implements Cloneable {
     private final int horasSemanales;
     /** Requisitos directos que se bloquean al cerrar el plan. */
     private Set<Materia> correlativas = new HashSet<>();
+    private final TipoMateria tipo;
+
+    public Materia(String codigo, String nombre, int anio, int cuatrimestre, int horasSemanales) {
+        this(codigo, nombre, anio, cuatrimestre, horasSemanales, TipoMateria.OBLIGATORIA);
+    }
 
     /**
      * Crea una materia sin correlativas.
@@ -37,7 +43,7 @@ public class Materia implements Cloneable {
      * @throws IllegalArgumentException si el código o el nombre son nulos o están en blanco, si el
      *         año o las horas no son positivos o si el cuatrimestre es distinto de 1 y 2
      */
-    public Materia(String codigo, String nombre, int anio, int cuatrimestre, int horasSemanales) {
+    public Materia(String codigo, String nombre, int anio, int cuatrimestre, int horasSemanales, TipoMateria tipo) {
         if (codigo == null || codigo.isBlank())
             throw new IllegalArgumentException("El código de la materia no puede estar vacío");
 
@@ -58,6 +64,7 @@ public class Materia implements Cloneable {
         this.anio = anio;
         this.cuatrimestre = cuatrimestre;
         this.horasSemanales = horasSemanales;
+        this.tipo = Objects.requireNonNull(tipo, "El tipo de materia no puede ser nulo");
     }
 
     /**
@@ -197,4 +204,21 @@ public class Materia implements Cloneable {
     public int getHorasSemanales() {
         return horasSemanales;
     }
+
+    public TipoMateria getTipo() {
+        return tipo;
+    }
+
+    public boolean esOptativa() {
+        return tipo == TipoMateria.OPTATIVA;
+    }
+
+    public boolean esObligatoria() {
+        return tipo == TipoMateria.OBLIGATORIA;
+    }
+
+    public int getCreditos() {
+        return horasSemanales;
+    }
+
 }

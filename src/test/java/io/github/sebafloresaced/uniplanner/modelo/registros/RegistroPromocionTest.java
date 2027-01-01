@@ -1,6 +1,5 @@
-package io.github.sebafloresaced.uniplanner.modelo;
+package io.github.sebafloresaced.uniplanner.modelo.registros;
 
-import io.github.sebafloresaced.uniplanner.modelo.registros.RegistroPromocion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

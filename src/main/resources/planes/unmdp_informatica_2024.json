@@ -1,0 +1,831 @@
+{
+  "nombre": "Ingeniería Informática - UNMdP (Plan 2024)",
+  "cerrado": true,
+  "creditosOptativosRequeridos": 12,
+  "materias": [
+    {
+      "codigo": "ING6102",
+      "nombre": "Informática Básica",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": []
+    },
+    {
+      "codigo": "ING6301",
+      "nombre": "Tecnologías Informáticas A",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": []
+    },
+    {
+      "codigo": "INGM101",
+      "nombre": "Análisis Matemático I",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": []
+    },
+    {
+      "codigo": "INGM105",
+      "nombre": "Álgebra I-B",
+      "anio": 1,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": []
+    },
+    {
+      "codigo": "ING6201",
+      "nombre": "Programación A",
+      "anio": 1,
+      "cuatrimestre": 2,
+      "horasSemanales": 8,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6102",
+        "INGM101",
+        "INGM105"
+      ]
+    },
+    {
+      "codigo": "INGM102",
+      "nombre": "Análisis Matemático II",
+      "anio": 1,
+      "cuatrimestre": 2,
+      "horasSemanales": 5,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "INGM101"
+      ]
+    },
+    {
+      "codigo": "INGM106",
+      "nombre": "Álgebra II",
+      "anio": 1,
+      "cuatrimestre": 2,
+      "horasSemanales": 5,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "INGM105"
+      ]
+    },
+    {
+      "codigo": "INGM107",
+      "nombre": "Introducción a la Matemática Discreta",
+      "anio": 1,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6102",
+        "INGM105"
+      ]
+    },
+    {
+      "codigo": "ING6202",
+      "nombre": "Programación B",
+      "anio": 2,
+      "cuatrimestre": 1,
+      "horasSemanales": 8,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6201",
+        "INGM107"
+      ]
+    },
+    {
+      "codigo": "ING6302",
+      "nombre": "Tecnologías Informáticas B",
+      "anio": 2,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6201",
+        "ING6301"
+      ]
+    },
+    {
+      "codigo": "ING8408",
+      "nombre": "Inglés I",
+      "anio": 2,
+      "cuatrimestre": 1,
+      "horasSemanales": 3,
+      "tipo": "OBLIGATORIA",
+      "correlativas": []
+    },
+    {
+      "codigo": "INGF101",
+      "nombre": "Física A",
+      "anio": 2,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "INGM101",
+        "INGM105"
+      ]
+    },
+    {
+      "codigo": "INGM108",
+      "nombre": "Probabilidad y Estadística",
+      "anio": 2,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "INGM102"
+      ]
+    },
+    {
+      "codigo": "ING6203",
+      "nombre": "Teoría de la Información y la Comunicación",
+      "anio": 2,
+      "cuatrimestre": 2,
+      "horasSemanales": 5,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6202",
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "ING6204",
+      "nombre": "Fundamentos de la Arquitectura de Computadoras",
+      "anio": 2,
+      "cuatrimestre": 2,
+      "horasSemanales": 5,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6202",
+        "INGF101"
+      ]
+    },
+    {
+      "codigo": "ING6205",
+      "nombre": "Programación C",
+      "anio": 2,
+      "cuatrimestre": 2,
+      "horasSemanales": 8,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6202",
+        "ING6302"
+      ]
+    },
+    {
+      "codigo": "ING8409",
+      "nombre": "Inglés II",
+      "anio": 2,
+      "cuatrimestre": 2,
+      "horasSemanales": 3,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING8408"
+      ]
+    },
+    {
+      "codigo": "INGF103",
+      "nombre": "Física B-II",
+      "anio": 2,
+      "cuatrimestre": 2,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "INGF101",
+        "INGM102",
+        "INGM106"
+      ]
+    },
+    {
+      "codigo": "ING6207",
+      "nombre": "Estructura y Organización de Datos",
+      "anio": 3,
+      "cuatrimestre": 1,
+      "horasSemanales": 5,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6202",
+        "ING6203"
+      ]
+    },
+    {
+      "codigo": "ING6208",
+      "nombre": "Fundamentos de los Lenguajes Formales",
+      "anio": 3,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6202",
+        "ING6204"
+      ]
+    },
+    {
+      "codigo": "ING6303",
+      "nombre": "Fundamentos de Sistemas Operativos",
+      "anio": 3,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6204",
+        "ING6205"
+      ]
+    },
+    {
+      "codigo": "ING8410",
+      "nombre": "Investigación de Operaciones",
+      "anio": 3,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "ING6304",
+      "nombre": "Calidad de Software A",
+      "anio": 3,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6205"
+      ]
+    },
+    {
+      "codigo": "ING6305",
+      "nombre": "Redes y Comunicación de Datos A",
+      "anio": 3,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6303",
+        "INGF103"
+      ]
+    },
+    {
+      "codigo": "ING6306",
+      "nombre": "Análisis y Diseño de Sistemas A",
+      "anio": 3,
+      "cuatrimestre": 2,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6205"
+      ]
+    },
+    {
+      "codigo": "ING8401",
+      "nombre": "Administración Empresarial en la Economía del Conocimiento",
+      "anio": 3,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING8410"
+      ]
+    },
+    {
+      "codigo": "ING6307",
+      "nombre": "Sistemas de Bases de Datos",
+      "anio": 4,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6205",
+        "ING6303",
+        "ING6306"
+      ]
+    },
+    {
+      "codigo": "ING6309",
+      "nombre": "Redes y Comunicación de Datos B",
+      "anio": 4,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6305"
+      ]
+    },
+    {
+      "codigo": "ING6310",
+      "nombre": "Análisis y Diseño de Sistemas B",
+      "anio": 4,
+      "cuatrimestre": 1,
+      "horasSemanales": 6,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6306",
+        "ING8401"
+      ]
+    },
+    {
+      "codigo": "ING6316",
+      "nombre": "Introducción a la Inteligencia Artificial",
+      "anio": 4,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6205"
+      ]
+    },
+    {
+      "codigo": "ING8402",
+      "nombre": "Comportamiento Organizacional y Relaciones del Trabajo",
+      "anio": 4,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6310"
+      ]
+    },
+    {
+      "codigo": "ING6311",
+      "nombre": "Calidad de Software B",
+      "anio": 4,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6304",
+        "ING6307",
+        "ING6309"
+      ]
+    },
+    {
+      "codigo": "ING6312",
+      "nombre": "Gestión de la Seguridad Informática",
+      "anio": 4,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6305"
+      ]
+    },
+    {
+      "codigo": "ING6313",
+      "nombre": "Diseño e Implementación de Sistemas Distribuidos",
+      "anio": 4,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6309",
+        "ING6310"
+      ]
+    },
+    {
+      "codigo": "ING6401",
+      "nombre": "Gestión de Proyectos Informáticos",
+      "anio": 4,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6310"
+      ]
+    },
+    {
+      "codigo": "ING6209",
+      "nombre": "Teoría de Modelos y Simulación",
+      "anio": 5,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6313",
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "ING6314",
+      "nombre": "Trabajo Final Integrador",
+      "anio": 5,
+      "cuatrimestre": 1,
+      "horasSemanales": 10,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6401"
+      ]
+    },
+    {
+      "codigo": "ING6315",
+      "nombre": "Auditoria y Homologación",
+      "anio": 5,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING6304",
+        "ING6312",
+        "ING6401"
+      ]
+    },
+    {
+      "codigo": "ING8405",
+      "nombre": "Ética Legislación y Propiedad Intelectual, en el Ejercicio Profesional",
+      "anio": 5,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING8401"
+      ]
+    },
+    {
+      "codigo": "ING8412",
+      "nombre": "Seguridad y Salud Ocupacional",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OBLIGATORIA",
+      "correlativas": [
+        "ING8402"
+      ]
+    },
+    {
+      "codigo": "ING6319",
+      "nombre": "Estimación de Costos de Productos de Software",
+      "anio": 5,
+      "cuatrimestre": 1,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6304",
+        "ING6310",
+        "ING6401"
+      ]
+    },
+    {
+      "codigo": "ING1404",
+      "nombre": "Técnicas de la Creatividad Aplicada",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6310"
+      ]
+    },
+    {
+      "codigo": "ING4229",
+      "nombre": "Procesamiento Digital de Imágenes",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "ING6317",
+      "nombre": "Software Libre",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6309",
+        "ING6313"
+      ]
+    },
+    {
+      "codigo": "ING6318",
+      "nombre": "Computación en la Nube",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6301",
+        "ING6302",
+        "ING6305",
+        "ING6309"
+      ]
+    },
+    {
+      "codigo": "ING6320",
+      "nombre": "Ingeniería de Videojuegos",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6205",
+        "ING6306"
+      ]
+    },
+    {
+      "codigo": "ING6321",
+      "nombre": "Base de Datos Avanzada",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6307"
+      ]
+    },
+    {
+      "codigo": "ING6322",
+      "nombre": "Gestión y Automatización de Procesos de Negocios",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6311"
+      ]
+    },
+    {
+      "codigo": "ING6323",
+      "nombre": "Tecnologías BlockChain",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6309",
+        "ING6312",
+        "ING6313"
+      ]
+    },
+    {
+      "codigo": "ING6324",
+      "nombre": "Internet de las Cosas",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6309",
+        "ING6313"
+      ]
+    },
+    {
+      "codigo": "ING6325",
+      "nombre": "Informática Médica",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING6309",
+        "ING6310",
+        "ING6312"
+      ]
+    },
+    {
+      "codigo": "ING8515",
+      "nombre": "Economía de la Innovación y del Conocimiento",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING8402"
+      ]
+    },
+    {
+      "codigo": "ING8516",
+      "nombre": "Gestión de Patentes y de la Propiedad Industrial",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING8405"
+      ]
+    },
+    {
+      "codigo": "ING8520",
+      "nombre": "Exploración de Datos para Inteligencia Competitiva",
+      "anio": 5,
+      "cuatrimestre": 2,
+      "horasSemanales": 4,
+      "tipo": "OPTATIVA",
+      "correlativas": [
+        "ING8410"
+      ]
+    }
+  ],
+  "diplomaturas": [
+    {
+      "codigo": "OCS1007-2025",
+      "nombre": "Diplomatura en Maquetación Web",
+      "descripcion": "Diseño de páginas adaptables con HTML y CSS.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6301",
+        "INGM105"
+      ]
+    },
+    {
+      "codigo": "OCS1009-2025",
+      "nombre": "Diplomatura Junior en Programación y Desarrollo de Software",
+      "descripcion": "Resolución de problemas con algoritmos y aplicaciones web.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6301",
+        "ING6302",
+        "INGM101",
+        "INGM105",
+        "INGM107"
+      ]
+    },
+    {
+      "codigo": "OCS1014-2025",
+      "nombre": "Diplomatura en Programación Orientada a Objetos (JAVA)",
+      "descripcion": "Construcción de aplicaciones en Java mediante clases y objetos.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6204",
+        "ING6205",
+        "ING6301",
+        "ING6302",
+        "INGF101",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM106",
+        "INGM107"
+      ]
+    },
+    {
+      "codigo": "OCS1008-2025",
+      "nombre": "Diplomatura en Testing",
+      "descripcion": "Preparación y ejecución de pruebas a partir de requisitos.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6205",
+        "ING6301",
+        "ING6302",
+        "ING6304",
+        "INGF101",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM106",
+        "INGM107"
+      ]
+    },
+    {
+      "codigo": "OCS1012-2025",
+      "nombre": "Diplomatura en Análisis y Diseño de Sistemas",
+      "descripcion": "Relevamiento de necesidades y diseño de sistemas.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6203",
+        "ING6205",
+        "ING6207",
+        "ING6301",
+        "ING6302",
+        "ING6306",
+        "ING6307",
+        "ING6310",
+        "ING8401",
+        "ING8410",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM107",
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "OCS1013-2025",
+      "nombre": "Diplomatura en Gestión de Redes",
+      "descripcion": "Administración de servidores y configuración de redes.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6204",
+        "ING6205",
+        "ING6301",
+        "ING6302",
+        "ING6303",
+        "ING6305",
+        "ING6309",
+        "INGF101",
+        "INGF103",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM106",
+        "INGM107"
+      ]
+    },
+    {
+      "codigo": "OCS1010-2025",
+      "nombre": "Diplomatura en Gestión de Proyectos Informáticos",
+      "descripcion": "Planificación y seguimiento de proyectos de software.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6203",
+        "ING6204",
+        "ING6205",
+        "ING6301",
+        "ING6302",
+        "ING6306",
+        "ING6307",
+        "ING6310",
+        "ING6401",
+        "ING8401",
+        "ING8410",
+        "INGF101",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM107",
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "OCS1011-2025",
+      "nombre": "Diplomatura en Gestión de la Seguridad Informática",
+      "descripcion": "Análisis de riesgos y protección de la información.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6204",
+        "ING6205",
+        "ING6301",
+        "ING6302",
+        "ING6303",
+        "ING6305",
+        "ING6306",
+        "ING6307",
+        "ING6310",
+        "ING6312",
+        "INGF101",
+        "INGF103",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM106",
+        "INGM107",
+        "INGM108"
+      ]
+    },
+    {
+      "codigo": "OCS1015-2025",
+      "nombre": "Diplomatura en Auditoría y Homologación",
+      "descripcion": "Evaluación de la conformidad de productos y servicios de software.",
+      "materiasRequeridas": [
+        "ING6102",
+        "ING6201",
+        "ING6202",
+        "ING6204",
+        "ING6205",
+        "ING6301",
+        "ING6302",
+        "ING6303",
+        "ING6304",
+        "ING6305",
+        "ING6306",
+        "ING6307",
+        "ING6310",
+        "ING6312",
+        "ING6315",
+        "ING6401",
+        "ING8401",
+        "ING8410",
+        "INGF101",
+        "INGF103",
+        "INGM101",
+        "INGM102",
+        "INGM105",
+        "INGM106",
+        "INGM107",
+        "INGM108"
+      ]
+    }
+  ]
+}

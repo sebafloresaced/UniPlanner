@@ -304,4 +304,25 @@ public class Estudiante {
     public boolean puedeRendirFinal(String codigo) {
         return historialAcademico.puedeRendirFinal(codigo);
     }
+
+    // Consultas sobre diplomaturas
+    public boolean cumpleRequisitosDiplomatura(String codigo) {
+        return historialAcademico.cumpleRequisitosDiplomatura(codigo);
+    }
+
+    public double getPorcentajeAvanceDiplomatura(String codigo) {
+        return historialAcademico.getPorcentajeAvanceDiplomatura(codigo);
+    }
+
+    public List<Materia> getMateriasPendientesDiplomatura(String codigo) {
+        return historialAcademico.getMateriasPendientesDiplomatura(codigo);
+    }
+
+    public List<Diplomatura> getDiplomaturasCompletadas() {
+        return historialAcademico.getDiplomaturasCompletadas();
+    }
+
+    public List<Diplomatura> getDiplomaturasPendientes() {
+        return historialAcademico.getDiplomaturasPendientes();
+    }
 }

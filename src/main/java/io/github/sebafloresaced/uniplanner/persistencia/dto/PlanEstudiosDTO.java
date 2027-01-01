@@ -9,6 +9,8 @@ public class PlanEstudiosDTO {
     private String nombre;
     private List<MateriaDTO> materias = new ArrayList<>();
     private boolean cerrado;
+    private int creditosOptativosRequeridos;
+    private List<DiplomaturaDTO> diplomaturas = new ArrayList<>();
 
     public PlanEstudiosDTO() { }
 
@@ -40,6 +42,22 @@ public class PlanEstudiosDTO {
 
     public void setMaterias(List<MateriaDTO> materias) {
         this.materias = new ArrayList<>(materias);
+    }
+
+    public int getCreditosOptativosRequeridos() {
+        return creditosOptativosRequeridos;
+    }
+
+    public void setCreditosOptativosRequeridos(int creditos) {
+        this.creditosOptativosRequeridos = creditos;
+    }
+
+    public List<DiplomaturaDTO> getDiplomaturas() {
+        return diplomaturas;
+    }
+
+    public void setDiplomaturas(List<DiplomaturaDTO> diplomaturas) {
+        this.diplomaturas = new ArrayList<>(diplomaturas);
     }
 
 }
